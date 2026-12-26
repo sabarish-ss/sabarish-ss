@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 168" width="760" height="168" role="img" aria-labelledby="hero-dark-title hero-dark-desc">
+  <title id="hero-dark-title">Sabarish S — Applied AI Engineering</title>
+  <desc id="hero-dark-desc">Calm minimalist editorial header for Sabarish S, focused on predictable Applied AI systems built in Bengaluru, India.</desc>
+  <defs>
+    <radialGradient id="ambient-glow-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c47a5a" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#c47a5a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#c47a5a" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .glow {
+        opacity: 0.56;
+        animation: breathe 10s ease-in-out infinite;
+      }
+      .dot {
+        opacity: 0.88;
+        animation: pulseDot 6s ease-in-out infinite;
+      }
+      .hairline {
+        opacity: 1;
+        transform-origin: left center;
+        animation: revealRule 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes breathe {
+        0%, 100% { opacity: 0.42; }
+        50% { opacity: 0.85; }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.60; }
+        50% { opacity: 0.96; }
+      }
+      @keyframes revealRule {
+        0% { opacity: 0; transform: scaleX(0.94); }
+        100% { opacity: 1; transform: scaleX(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .glow, .dot, .hairline {
+          animation: none !important;
+          transform: none !important;
+        }
+        .glow { opacity: 0.56 !important; }
+        .dot { opacity: 0.88 !important; }
+        .hairline { opacity: 1 !important; }
+      }
+    </style>
+  </defs>
+
+  <ellipse class="glow" cx="560" cy="84" rx="190" ry="74" fill="url(#ambient-glow-dark)"/>
+
+  <circle class="dot" cx="5" cy="38" r="3" fill="#c47a5a"/>
+  <text x="16" y="42" fill="#9e9b93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" letter-spacing="0.45">Bengaluru, India</text>
+
+  <text x="2" y="96" fill="#f3f1eb" font-family="'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif" font-size="46" font-weight="400" letter-spacing="-0.8">Sabarish S</text>
+
+  <text x="2" y="125" fill="#9e9b93" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" letter-spacing="-0.15">Applied AI systems designed to stay predictable when a model does not.</text>
+
+  <line class="hairline" x1="2" y1="152" x2="758" y2="152" stroke="#f3f1eb" stroke-opacity="0.11" stroke-width="1"/>
+</svg>
