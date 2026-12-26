@@ -45,7 +45,7 @@ Before Applied AI, I spent 18 months modeling schedule risk on a **₹2,000 cror
 | `02A` | [`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg) | Duplicated RAG glue → one `FastMCP` contract on `pgvector` | `docker · local` | [SQL schema](https://github.com/sabarish-ss/rag-guard-pg/blob/main/sql/schema.sql) |
 | `02B` | [`ontology`](https://github.com/sabarish-ss/ontology) | Raw SQL hallucinations → `0.214 ms` pre-flight + `9` MCP tools | `verified · sqlite` | [MCP server](https://github.com/sabarish-ss/ontology/blob/main/mcp_server.py) |
 | `03` | [`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent) | Silent regressions → strict 100% CI gate (`PASS` / `FAIL`) | `runnable · mock` | [Workflow](https://github.com/sabarish-ss/llm-evals-order-cancel-agent/blob/main/.github/workflows/evals.yml) |
-| `04` | [`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP) | Coupled ML scripts → Terraform + pipeline + Cloud Run | `blueprint · main` | [Diagram](https://github.com/sabarish-ss/InfraBuild-GCP/blob/main/ml-repo-architecture-v2.svg) |
+| `04` | [`infrabuild-gcp`](https://github.com/sabarish-ss/infrabuild-gcp) | Coupled ML scripts → Terraform + pipeline + Cloud Run | `blueprint · main` | [Diagram](https://github.com/sabarish-ss/infrabuild-gcp/blob/main/ml-repo-architecture-v2.svg) |
 | `05` | [`continuous-learning`](https://github.com/sabarish-ss/continuous-learning) | Scattered study notes → 175-file static reference hub | `live · pages` | [Site](https://sabarish-ss.github.io/continuous-learning/) |
 
 ---
@@ -120,16 +120,16 @@ APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-ju
 
 ## 03 · Infrastructure, Study Hub & Labs
 
-- **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** (`main`): GCP ML reference blueprint with Terraform (`dev`/`qa`/`prod` buckets, BigQuery, Artifact Registry, IAM), Python training pipeline (`ML-code/run_pipeline.py`), and Dockerized FastAPI Cloud Run API (`ML-code/inference.py`). Offline `pytest tests/ -v` passes (`4 passed in 2.77s`). *No live deployed endpoint.*
+- **[`infrabuild-gcp`](https://github.com/sabarish-ss/infrabuild-gcp)** (`main`): GCP ML reference blueprint with Terraform (`dev`/`qa`/`prod` buckets, BigQuery, Artifact Registry, IAM), Python training pipeline (`ML-code/run_pipeline.py`), and Dockerized FastAPI Cloud Run API (`ML-code/inference.py`). Offline `pytest tests/ -v` passes (`4 passed in 2.77s`). *No live deployed endpoint.*
 - **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** · [Live Site](https://sabarish-ss.github.io/continuous-learning/): 175 tracked files (6 HTML guides, 1 MCP deep-dive HTML, 8 Markdown notes, 9 transcripts, 18 JS data modules, 128 images), auto-deployed via GitHub Pages on push to `main`.
 - **[`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)**: Unexecuted 37-cell Colab template covering `Qwen/Qwen2.5-3B-Instruct`, LoRA/QLoRA (`r=16, lora_alpha=32`), 16/8/4-bit quantization sweeps, vLLM serving, and GPU-vs-API cost-crossover math. *No executed cells or benchmark outputs.*
 
 <details>
-<summary><b>Appendix A: GCP ML Platform Reference Diagram (InfraBuild-GCP · main)</b></summary>
+<summary><b>Appendix A: GCP ML Platform Reference Diagram (infrabuild-gcp · main)</b></summary>
 
 <br>
 
-![InfraBuild-GCP ML Platform Architecture](https://raw.githubusercontent.com/sabarish-ss/InfraBuild-GCP/main/ml-repo-architecture-v2.svg)
+![infrabuild-gcp ML Platform Architecture](https://raw.githubusercontent.com/sabarish-ss/infrabuild-gcp/main/ml-repo-architecture-v2.svg)
 
 </details>
 
