@@ -1,123 +1,59 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img alt="Sabarish S — AI Engineer" src="./assets/hero-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/masthead-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/masthead-light.svg">
+    <img alt="Sabarish S — AI Engineer" src="./assets/masthead-dark.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://sabarish-ss.github.io"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-sabarish--ss.github.io-0d1117?style=flat-square&logo=googlechrome&logoColor=white"/></a>
-  <a href="https://sabarish-ss.github.io/continuous-learning/"><img alt="Learning Hub" src="https://img.shields.io/badge/Knowledge%20Vault-Live%20Notes-6d28d9?style=flat-square&logo=obsidian&logoColor=white"/></a>
-  <a href="https://www.linkedin.com/in/sabarish-ss/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-sabarish--ss-0A66C2?style=flat-square&logo=linkedin&logoColor=white"/></a>
-  <a href="mailto:sabarish.analytics@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-sabarish.analytics%40gmail.com-1f2328?style=flat-square&logo=gmail&logoColor=white"/></a>
+  <a href="https://sabarish-ss.github.io">Portfolio</a> &nbsp;&middot;&nbsp;
+  <a href="https://sabarish-ss.github.io/continuous-learning/">Field Notes</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/sabarish-ss/">LinkedIn</a> &nbsp;&middot;&nbsp;
+  <a href="mailto:sabarish.analytics@gmail.com">Email</a>
 </p>
 
-<br/>
+> Building retrieval, evaluation, and decision systems around one rule: **deterministic code enforces what prompts merely ask.**
 
-### `[[01 · highlights]]`
-
-- **`rag-guard-pg`** — MCP-first, self-correcting Hybrid RAG in PostgreSQL (`pgvector` HNSW + `tsvector` GIN fused via SQL RRF), `17` Python modules, Docker, golden eval set, and refusal guardrails.
-- **`llm-evals-order-cancel-agent`** — Deterministic eval & CI release-gate suite (**3/3 green GitHub Actions runs**) runnable locally in under `60s` with **zero API key** (`--mock` mode).
-- **`ai-lead-generation`** — Full-stack FastAPI + standalone Angular 19 lead-scoring engine combining deterministic ICP rules with ML propensity models (`25` Python files, `184.5 KB` code).
-- **`InfraBuild-GCP`** — Reproducible ML stack on GCP with Terraform IaC, BigQuery, GCS, Vertex AI, Cloud Run, Dockerfile, and `6` test files.
-- **`decision-system`** — Original `decision_kit/` library (`8` Python modules + `11` notebooks) turning multimodal inputs into calibrated single-pass probability decisions.
-- **`multi-agent-system`** — `19` runnable Google ADK agent implementations covering MCP servers, custom shell approval, SQLite sessions/memory, callbacks, and SSE streaming.
+---
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg">
-    <img alt="" src="./assets/divider-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/schematic-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/schematic-light.svg">
+    <img alt="System Schematic and Failure Boundaries" src="./assets/schematic-dark.svg" width="100%">
   </picture>
 </p>
 
-### `[[02 · architecture]]`
+### Selected Work
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg">
-    <img alt="AI Engineering System Map" src="./assets/architecture-dark.svg" width="100%">
-  </picture>
-</p>
+| System | Key Tradeoff | Known Limit | Stack |
+| :--- | :--- | :--- | :--- |
+| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | Fused `pgvector` HNSW + `tsvector` GIN via SQL RRF in one Postgres instance — simpler Docker ops over multi-DB scale, with explicit refusal guardrails. | Eval benchmark scores not yet published to CI. | Python, Postgres, MCP, FastAPI |
+| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Paired a judge rubric with zero-API-key `--mock` mode — fast deterministic CI gates over live-model PR coverage. | Mock CI catches wiring regressions, not live LLM drift. | Python, LangGraph, `pytest`, Actions |
+| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass probability outputs in `decision_kit/` over multi-step agent loops — predictable scoring and inspectable notebooks. | Notebook benchmarks only; no deployed HTTP service yet. | Python, Multimodal, Calibration |
+| **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Declarative Terraform + Cloud Run pipeline with 6 pytest checks — reproducible GCP infra over ad-hoc console deploys. | Default branch is `dev`; `__pycache__` cleanup pending. | GCP, Terraform, Vertex AI, Docker |
+| **[`ai-lead-generation`](https://github.com/sabarish-ss/ai-lead-generation)** | Deterministic ICP rules before ML propensity models behind Pydantic contracts — auditable eligibility prior to labeled feedback. | Built on **synthetic data**; no production traffic yet. | FastAPI, Angular 19, Pydantic |
 
-> Every node above maps to a code-audited public repository — **no empty stubs, no wrapper demos**.
+### How I Build
 
-<br/>
-
-### `[[03 · pinned-systems]]`
-
-| System | Engineering Proof | Stack |
-| :--- | :--- | :--- |
-| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | 17 `.py`, Docker, golden evals, 3 tests | Python, `pgvector`, MCP, FastAPI |
-| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Green CI (`3/3 PASS`), judge rubric, mock mode | Python, LangGraph, Actions, `pytest` |
-| **[`ai-lead-generation`](https://github.com/sabarish-ss/ai-lead-generation)** | Full-stack, 25 `.py` (`184 KB`), docs, tests | FastAPI, Angular 19, Pydantic, ML |
-| **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Terraform IaC, Docker, 6 tests, 10-part guide | GCP, Terraform, Vertex AI, Cloud Run |
-| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | `decision_kit/` (`8` `.py`), 11 notebooks, benchmarks | Python, Multimodal, Calibration |
-| **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** | 64 `.py`, 19 runnable agents, 13 design notes | Google ADK, MCP, SQLite, SSE |
+- **Code over prompts** for authorization, retries, schema contracts, and refusal thresholds.
+- **Constraints stated plainly** — synthetic datasets, local SQLite state, and mock-mode CI are labeled, never dressed up.
+- **Inspectable failure boundaries** — every agent/retrieval pipeline defines what happens when confidence drops or a tool call fails.
 
 <details>
-<summary><b>Open secondary vault nodes (labs, templates & guides)</b></summary>
+<summary><b>Archive: study labs, course demos &amp; vault notes</b></summary>
 
 <br/>
 
-| Node | Description |
-| :--- | :--- |
-| **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** | Interactive AI engineering study guides auto-deployed to **[GitHub Pages](https://sabarish-ss.github.io/continuous-learning/)**. |
-| **[`ontology`](https://github.com/sabarish-ss/ontology)** | Auto-Ontology: 6-notebook visual field guide to ontologies and structured schemas. |
-| **[`mlops-template-v1`](https://github.com/sabarish-ss/mlops-template-v1)** | Reusable GCP MLOps template with `dev`/`qa`/`prod` Terraform tfvars and Docker. |
-| **[`custom-container-vertexai-training-guide`](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)** | Step-by-step guide to custom Docker training jobs on Google Vertex AI. |
-| **[`enterprise-search`](https://github.com/sabarish-ss/enterprise-search)** | Reference Colab lab: grounded Q&A with inline citations (LangGraph). |
-| **[`document-intelligence`](https://github.com/sabarish-ss/document-intelligence)** | Reference Colab lab: structured contract JSON extraction. |
-| **[`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence)** | Reference Colab lab: multi-speaker meeting audio → attributed JSON. |
-| **[`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent)** | Reference Colab lab: policy-compliant LangGraph tool guardrails. |
-| **[`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)** | Reference Colab lab: self-hosted `Qwen2.5-3B-Instruct` vs API baseline. |
+- **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** — *Course-derived Google ADK & MCP study lab* (tool calls, callbacks, SQLite sessions/memory, shell approval prompts, SSE streaming).
+- **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** — Interactive AI engineering study guides deployed to **[GitHub Pages](https://sabarish-ss.github.io/continuous-learning/)**.
+- **[`ontology`](https://github.com/sabarish-ss/ontology)** — Visual 6-notebook field guide to ontologies and structured schemas.
+- **[`mlops-template-v1`](https://github.com/sabarish-ss/mlops-template-v1)** · **[`custom-container-vertexai-training-guide`](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)** — GCP MLOps templates and Vertex AI Docker training notes.
+- **Single-notebook Colab labs:** [`enterprise-search`](https://github.com/sabarish-ss/enterprise-search) · [`document-intelligence`](https://github.com/sabarish-ss/document-intelligence) · [`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence) · [`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent) · [`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)
 
 </details>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg">
-    <img alt="" src="./assets/divider-dark.svg" width="100%">
-  </picture>
-</p>
+---
 
-### `[[04 · focus & telemetry]]`
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-radar-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/focus-radar-light.svg">
-    <img alt="AI Engineering Focus Radar and Momentum KPIs" src="./assets/focus-radar-dark.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/neural-contrib-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/neural-contrib-light.svg">
-    <img alt="3D Isometric Neural Contribution Terrain" src="./assets/neural-contrib-dark.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg">
-    <img alt="Verified Public GitHub Telemetry" src="./assets/telemetry-dark.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <sub>
-    <b>Stack:</b> Python · FastAPI · PostgreSQL / <code>pgvector</code> · LangGraph · MCP · Google ADK · Pydantic · Docker · Terraform · GCP / Vertex AI
-  </sub>
-</p>
-
-<p align="center">
-  <sub>
-    <i>Built with discipline: reproducible setups, explicit failure modes, zero leaked secrets.</i>
-  </sub>
-</p>
+<sub>`sabarish-ss` &middot; 46 public repos &middot; 8 Python repos &middot; Bangalore &middot; updated 2026-12-27</sub>
