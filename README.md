@@ -13,7 +13,9 @@
   <a href="mailto:sabarish.analytics@gmail.com">Email</a>
 </p>
 
-> Building retrieval, evaluation, and decision systems around one rule: **deterministic code enforces what prompts merely ask.**
+<p align="center">
+  <sub>Before AI engineering, I worked in mega-scale project &amp; risk operations — where schedule slips and bad assumptions actually hurt. I brought that same habit here: <b>transparent heuristics, explicit failure boundaries, and systems you can inspect.</b></sub>
+</p>
 
 ---
 
@@ -21,39 +23,57 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/schematic-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/schematic-light.svg">
-    <img alt="System Schematic and Failure Boundaries" src="./assets/schematic-dark.svg" width="100%">
+    <img alt="How the core AI systems interlock" src="./assets/schematic-dark.svg" width="100%">
   </picture>
 </p>
 
 ### Selected Work
 
-| System | Key Tradeoff | Known Limit | Stack |
-| :--- | :--- | :--- | :--- |
-| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | Fused `pgvector` HNSW + `tsvector` GIN via SQL RRF in one Postgres instance — simpler Docker ops over multi-DB scale, with explicit refusal guardrails. | Eval benchmark scores not yet published to CI. | Python, Postgres, MCP, FastAPI |
-| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Paired a judge rubric with zero-API-key `--mock` mode — fast deterministic CI gates over live-model PR coverage. | Mock CI catches wiring regressions, not live LLM drift. | Python, LangGraph, `pytest`, Actions |
-| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass probability outputs in `decision_kit/` over multi-step agent loops — predictable scoring and inspectable notebooks. | Notebook benchmarks only; no deployed HTTP service yet. | Python, Multimodal, Calibration |
-| **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Declarative Terraform + Cloud Run pipeline with 6 pytest checks — reproducible GCP infra over ad-hoc console deploys. | Default branch is `dev`; `__pycache__` cleanup pending. | GCP, Terraform, Vertex AI, Docker |
-| **[`ai-lead-generation`](https://github.com/sabarish-ss/ai-lead-generation)** | Deterministic ICP rules before ML propensity models behind Pydantic contracts — auditable eligibility prior to labeled feedback. | Built on **synthetic data**; no production traffic yet. | FastAPI, Angular 19, Pydantic |
+| Repository | Problem &amp; Tradeoff | Known Limit / Scope |
+| :--- | :--- | :--- |
+| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | Hybrid retrieval (`pgvector` HNSW + `tsvector` GIN fused via SQL RRF) and MCP inside one Postgres instance — simpler Docker ops over multi-DB scale, with explicit refusal when relevance drops. | *Golden-eval pattern.* Benchmark deltas aren't wired into CI yet. |
+| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Evaluation harness + judge rubric beside a zero-API-key `--mock` mode (`3/3 mock CI PASS`) — fast deterministic release gates over live-model PR coverage. | *Mock-CI gate.* Catches harness &amp; wiring regressions, not live LLM drift. |
+| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass calibrated probability scoring in `decision_kit/` (`8 .py` + `11` notebooks) instead of multi-step agent loops — predictable thresholds and inspectable math. | *Hybrid library &amp; notebooks.* No deployed HTTP service yet. |
+| **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Declarative Terraform (`dev`/`qa`/`prod`), BigQuery, Vertex AI, and Cloud Run pipeline with `6` automated tests and Docker — reproducible infra over console clicks. | *IaC blueprint.* Default branch is `dev`. |
+| **[`ontology`](https://github.com/sabarish-ss/ontology)** | 6-notebook visual field guide turning abstract ontologies and structured schemas into flowcharts and runnable examples. | *Visual guide.* Teaching artifact, not a runtime package. |
+| **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** | Interactive AI engineering study guides and structured notes published live on **[GitHub Pages](https://sabarish-ss.github.io/continuous-learning/)**. | *Live reference hub.* Continuously edited. |
 
-### How I Build
+### Where Recent Focus Goes
 
-- **Code over prompts** for authorization, retries, schema contracts, and refusal thresholds.
-- **Constraints stated plainly** — synthetic datasets, local SQLite state, and mock-mode CI are labeled, never dressed up.
-- **Inspectable failure boundaries** — every agent/retrieval pipeline defines what happens when confidence drops or a tool call fails.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-radar-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/focus-radar-light.svg">
+    <img alt="Public repo focus distribution radar" src="./assets/focus-radar-dark.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terrain-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terrain-light.svg">
+    <img alt="28-week public contribution terrain" src="./assets/terrain-dark.svg" width="100%">
+  </picture>
+</p>
+
+### How I Think About Building
+
+- **Build the check before the prompt.** Authorization, retries, schema validation, and refusal thresholds live in code and SQL — not polite system instructions.
+- **State constraints plainly.** Mock CI, notebook benchmarks, and course-derived labs are labeled as what they are. Trust compounds faster than hype.
+- **Keep surfaces small and runnable.** Local Docker Postgres, zero-key mock runs, and explicit trade-offs beat fragile multi-vendor glue.
 
 <details>
-<summary><b>Archive: study labs, course demos &amp; vault notes</b></summary>
+<summary><b>Vault archive: open-weights benchmark, course labs &amp; notebooks</b></summary>
 
 <br/>
 
-- **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** — *Course-derived Google ADK & MCP study lab* (tool calls, callbacks, SQLite sessions/memory, shell approval prompts, SSE streaming).
-- **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** — Interactive AI engineering study guides deployed to **[GitHub Pages](https://sabarish-ss.github.io/continuous-learning/)**.
-- **[`ontology`](https://github.com/sabarish-ss/ontology)** — Visual 6-notebook field guide to ontologies and structured schemas.
-- **[`mlops-template-v1`](https://github.com/sabarish-ss/mlops-template-v1)** · **[`custom-container-vertexai-training-guide`](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)** — GCP MLOps templates and Vertex AI Docker training notes.
-- **Single-notebook Colab labs:** [`enterprise-search`](https://github.com/sabarish-ss/enterprise-search) · [`document-intelligence`](https://github.com/sabarish-ss/document-intelligence) · [`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence) · [`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent) · [`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)
+- **[`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)** — *Open-weights benchmark notebook.* Runs `Qwen/Qwen2.5-3B-Instruct` head-to-head against frontier API baselines to measure ownership, cost, and quality trade-offs.
+- **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** — *Course-derived Google ADK &amp; MCP study lab* (`19` single-agent folders, `7` numbered notes + `index.md`): tools, callbacks, SQLite sessions/memory, MCP shell approvals, SSE streaming.
+- **[`mlops-template-v1`](https://github.com/sabarish-ss/mlops-template-v1)** · **[`custom-container-vertexai-training-guide`](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)** — Reusable GCP MLOps templates and custom Docker Vertex AI training notes.
+- **Single-notebook Colab labs:** [`enterprise-search`](https://github.com/sabarish-ss/enterprise-search) · [`document-intelligence`](https://github.com/sabarish-ss/document-intelligence) · [`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence) · [`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent)
 
 </details>
 
 ---
 
-<sub>`sabarish-ss` &middot; 46 public repos &middot; 8 Python repos &middot; Bangalore &middot; updated 2026-12-27</sub>
+<sub>`sabarish-ss` &middot; `46` public repos (`8` Python; subset featured above) &middot; `202` public commits / `223` snapshot contribs (`242` live calendar, 12m rolling drift) &middot; Bangalore</sub>
