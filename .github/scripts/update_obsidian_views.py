@@ -256,7 +256,7 @@ def make_schematic(t: dict[str, str]) -> str:
 
 def make_focus_radar(t: dict[str, str], s: dict) -> str:
     # Seamless borderless 6-axis Focus Radar + honest KPIs (no 4d streak!)
-    cx, cy, max_r = 162, 152, 78
+    cx, cy, max_r = 186, 152, 70
     n = len(s["domain_pcts"])
     max_w = max((w for _, w, _ in s["domain_pcts"]), default=1.0) or 1.0
 
@@ -320,10 +320,10 @@ def make_focus_radar(t: dict[str, str], s: dict) -> str:
   <polygon points="{' '.join(poly_pts)}" fill="{t["amber_fill"]}" stroke="{t["amber"]}" stroke-width="1.8" stroke-linejoin="round"/>
   <g>{''.join(dots)}</g>
 
-  <line x1="348" y1="50" x2="348" y2="256" stroke="{t["line_soft"]}" stroke-width="1"/>
+  <line x1="354" y1="50" x2="354" y2="256" stroke="{t["line_soft"]}" stroke-width="1"/>
   {kpi_svg}
   {''.join(bars)}
-  <text x="376" y="264" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}">latest featured pushes: {latest} · live calendar: {s["contrib_yr"]} public contribs (12m)</text>
+  <text x="376" y="264" font-family="{MONO}" font-size="8.8" fill="{t["dim"]}">latest: {latest} · {s["contrib_yr"]} public contribs (12m)</text>
 </svg>'''
 
 
