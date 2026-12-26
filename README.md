@@ -84,21 +84,29 @@
   </picture>
 </p>
 
-### `[[04 · telemetry]]`
+### `[[04 · focus & telemetry]]`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-radar-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/focus-radar-light.svg">
+    <img alt="AI Engineering Focus Radar and Momentum KPIs" src="./assets/focus-radar-dark.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/neural-contrib-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/neural-contrib-light.svg">
+    <img alt="3D Isometric Neural Contribution Terrain" src="./assets/neural-contrib-dark.svg" width="100%">
+  </picture>
+</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg">
     <img alt="Verified Public GitHub Telemetry" src="./assets/telemetry-dark.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sabarish-ss/sabarish-ss/snake/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sabarish-ss/sabarish-ss/snake/github-contribution-grid-snake.svg">
-    <img alt="Contribution grid snake" src="https://raw.githubusercontent.com/sabarish-ss/sabarish-ss/snake/github-contribution-grid-snake-dark.svg" width="100%">
   </picture>
 </p>
 
