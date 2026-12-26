@@ -33,7 +33,7 @@ Input -> decision-system (0.01-0.99 score, 0 out tokens)
 
 ---
 
-## Three failure modes I got tired of debugging
+## Three failure modes I engineered out
 
 ### 1. Brittle JSON classification → [decision-system](https://github.com/sabarish-ss/decision-system) · [live demo](https://decision-systems-ss.vercel.app)
 
@@ -91,7 +91,7 @@ APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-ju
 
 ## Engineering rules
 
-- **Run classical ML first on structured text.** On BBC News, Logistic Regression matched `98.0%` at `0` tokens; cascading to a decision model only on `20%` of items cut tokens by `80.6%`.
+- **Run classical ML first on structured text.** Escalate only low-confidence slices to an LLM decision model.
 - **Put retrieval and metric definitions behind one contract.** Copy-pasted prompt instructions drift across clients; one MCP server or semantic layer keeps them aligned.
 - **Gate wiring bugs before tuning LLM judges.** Offline deterministic checks catch broken tool contracts and safety flags in under a second.
 

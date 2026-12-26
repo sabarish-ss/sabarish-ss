@@ -1,8 +1,7 @@
 name: Update Obsidian Profile Views
 
 on:
-  schedule:
-    - cron: "23 3 * * *"
+  # Paused: profile README is pure Markdown and no longer embeds assets/*.svg.
   workflow_dispatch:
 
 permissions:
