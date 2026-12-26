@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://sabarish-ss.github.io">Portfolio</a> &nbsp;&middot;&nbsp;
   <a href="https://decision-systems-ss.vercel.app">Decision Systems</a> &nbsp;&middot;&nbsp;
+  <a href="https://agent-eval-gate-ss.vercel.app">Eval Gate</a> &nbsp;&middot;&nbsp;
   <a href="https://sabarish-ss.github.io/continuous-learning/">Field Notes</a> &nbsp;&middot;&nbsp;
   <a href="https://www.linkedin.com/in/sabarish-ss/">LinkedIn</a> &nbsp;&middot;&nbsp;
   <a href="mailto:sabarish.analytics@gmail.com">Email</a>
@@ -32,9 +33,10 @@
 
 | Repository | Problem &amp; Tradeoff | Known Limit / Scope |
 | :--- | :--- | :--- |
-| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | Hybrid retrieval (`pgvector` HNSW + `tsvector` GIN fused via SQL RRF) and MCP inside one Postgres instance — simpler Docker ops over multi-DB scale, with explicit refusal when relevance drops. | *Golden-eval pattern.* Benchmark deltas aren't wired into CI yet. |
-| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Evaluation harness + judge rubric beside a zero-API-key `--mock` mode (`3/3 mock CI PASS`) — fast deterministic release gates over live-model PR coverage. | *Mock-CI gate.* Catches harness &amp; wiring regressions, not live LLM drift. |
-| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass calibrated probability scoring (`gemini-decision-1`, `0` output tokens) with `decision_kit/` (`8 .py`), `11` notebooks, and a live Next.js workbench (**[decision-systems-ss.vercel.app](https://decision-systems-ss.vercel.app)**, `POST /api/decide` + `GET /api/health`). | *Live BYOK workbench.* Requires a Google AI Studio key (`sessionStorage`); BBC benchmark stays offline. |
+| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | MCP-first hybrid RAG (`pgvector` HNSW + `tsvector` GIN fused via SQL RRF `k=60`) inside one Postgres instance, with DLQ quarantine, `15` offline tests, and a `40`-case regression gate in CI. | *Self-hosted MCP engine.* No hosted demo on `main`; no live LLM benchmark committed. |
+| **[`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate)** | Zero-dependency stdlib CI release gate for AI agents: deterministic tool/policy/budget checks, `--tag` filters, `--baseline`/`--max-drop` regression diffs, human-calibrated judge, `18` tests, and reusable GH Action (**[agent-eval-gate-ss.vercel.app](https://agent-eval-gate-ss.vercel.app)**). | *Mock-CI gate.* `--mock` catches wiring &amp; harness regressions, not live LLM drift. |
+| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass calibrated probability scoring (`gemini-decision-1`, `0` output tokens) with `decision_kit/`, `11` notebooks, `7` Python + `4` Node TS tests in CI, and a live Next.js workbench (**[decision-systems-ss.vercel.app](https://decision-systems-ss.vercel.app)**). | *Live BYOK workbench.* Needs Google AI Studio key (`sessionStorage`); BBC timing/tokens measured on `50`-item subset. |
+| **[`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent)** | Policy-compliant multi-step support agent with code-enforced ownership, return-window, refund, and approval-interrupt guardrails (`src/autonomous_agent/`), `7` pytest checks, `8/8` zero-key scenario CLI, and LangGraph Colab notebook. | *Deterministic core + Colab notebook.* Live LLM `pass@k` requires Gemini API key. |
 | **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Declarative Terraform (`dev`/`qa`/`prod`), BigQuery, Vertex AI, and Cloud Run pipeline with `6` automated tests and Docker — reproducible infra over console clicks. | *IaC blueprint.* Default branch is `dev`. |
 | **[`ontology`](https://github.com/sabarish-ss/ontology)** | 6-notebook visual field guide turning abstract ontologies and structured schemas into flowcharts and runnable examples. | *Visual guide.* Teaching artifact, not a runtime package. |
 | **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** | Interactive AI engineering study guides and structured notes published live on **[GitHub Pages](https://sabarish-ss.github.io/continuous-learning/)**. | *Live reference hub.* Continuously edited. |
@@ -71,7 +73,7 @@
 - **[`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)** — *Open-weights benchmark notebook.* Runs `Qwen/Qwen2.5-3B-Instruct` head-to-head against frontier API baselines to measure ownership, cost, and quality trade-offs.
 - **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** — *Course-derived Google ADK &amp; MCP study lab* (`19` single-agent folders, `7` numbered notes + `index.md`): tools, callbacks, SQLite sessions/memory, MCP shell approvals, SSE streaming.
 - **[`mlops-template-v1`](https://github.com/sabarish-ss/mlops-template-v1)** · **[`custom-container-vertexai-training-guide`](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)** — Reusable GCP MLOps templates and custom Docker Vertex AI training notes.
-- **Single-notebook Colab labs:** [`enterprise-search`](https://github.com/sabarish-ss/enterprise-search) · [`document-intelligence`](https://github.com/sabarish-ss/document-intelligence) · [`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence) · [`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent)
+- **Single-notebook Colab labs:** [`enterprise-search`](https://github.com/sabarish-ss/enterprise-search) · [`document-intelligence`](https://github.com/sabarish-ss/document-intelligence) · [`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence)
 
 </details>
 
