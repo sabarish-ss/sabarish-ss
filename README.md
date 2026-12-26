@@ -1,8 +1,8 @@
 # Sabarish S
 
-Applied AI engineer focused on keeping LLM apps reliable: probability routing, hybrid retrieval, and CI release gates.
+Applied AI engineer building reliable LLM systems: probability routing, hybrid retrieval, and CI release gates.
 
-Before retail ML and enterprise AI, I spent 18 months modeling schedule risk on a ₹2,000 crore construction project (L&T). Now I build retrieval, routing, and eval gates so LLM apps fail loudly instead of guessing.
+Before retail ML and enterprise AI, I spent 18 months modeling schedule risk on a ₹2,000 crore construction project (L&T). Same discipline, different stack: systems that fail loudly instead of guessing.
 
 Bengaluru · [Portfolio](https://sabarish-ss.github.io) · [Decision Systems](https://decision-systems-ss.vercel.app) · [Study Hub](https://sabarish-ss.github.io/continuous-learning/) · [LinkedIn](https://www.linkedin.com/in/sabarish-ss/) · [Email](mailto:sabarish.analytics@gmail.com)
 
@@ -15,10 +15,10 @@ Bengaluru · [Portfolio](https://sabarish-ss.github.io) · [Decision Systems](ht
 | Project | Failure mode → Fix | Status | Start here |
 |---|---|---|---|
 | **[decision-system](https://github.com/sabarish-ss/decision-system)** | Brittle JSON routing → single-pass `0.01-0.99` score | `live · BYOK` | [Try app](https://decision-systems-ss.vercel.app) |
-| **[rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)** | Duplicated RAG logic → one MCP contract on `pgvector` | `docker · local` | [Read contract](https://github.com/sabarish-ss/rag-guard-pg) |
-| **[llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Silent agent regressions → CI release gate (`10/10` mock) | `runnable · mock` | [Gate spec](https://github.com/sabarish-ss/llm-evals-order-cancel-agent) |
+| **[rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)** | Duplicated RAG logic → one MCP contract on `pgvector` | `docker · local` | [SQL schema](https://github.com/sabarish-ss/rag-guard-pg/blob/main/sql/schema.sql) |
+| **[llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Silent agent regressions → CI release gate (`10/10` mock) | `runnable · mock` | [CI gate](https://github.com/sabarish-ss/llm-evals-order-cancel-agent/blob/main/.github/workflows/evals.yml) |
 | **[InfraBuild-GCP](https://github.com/sabarish-ss/InfraBuild-GCP)** | Coupled ML scripts → Terraform + training + Cloud Run API | `blueprint · main` | [Arch SVG](https://github.com/sabarish-ss/InfraBuild-GCP/blob/main/ml-repo-architecture-v2.svg) |
-| **[ontology](https://github.com/sabarish-ss/ontology)** | Raw SQL hallucinations → semantic layer + 9 MCP tools | `verified · sqlite` | [Smoke check](https://github.com/sabarish-ss/ontology) |
+| **[ontology](https://github.com/sabarish-ss/ontology)** | Raw SQL hallucinations → semantic layer + 9 MCP tools | `verified · sqlite` | [MCP server](https://github.com/sabarish-ss/ontology/blob/main/mcp_server.py) |
 | **[continuous-learning](https://github.com/sabarish-ss/continuous-learning)** | Scattered notes → 175-file AI engineering study hub | `live · pages` | [Open hub](https://sabarish-ss.github.io/continuous-learning/) |
 
 ```text
@@ -40,9 +40,9 @@ Input -> decision-system (0.01-0.99 score, 0 out tokens)
 Single forward pass over multimodal inputs via `gemini-decision-1`: returns a `0.01-0.99` probability with `0` output tokens and no JSON parsing. Ships a Python client (`decision_kit/` with retry/backoff) and a Next.js 15 workbench (fails closed with `401 MISSING_API_KEY`).
 
 Executed BBC News benchmark (`04-benchmark-xgb-rf-lr-vs-decision1.ipynb`, 50-item balanced slice):
-- `LR` / `RF` / `XGB`: **`98.0%`** Acc/F1 (`0` tokens)
+- `LR` (`0.50s`) / `RF` (`2.56s`) / `XGB` (`8.22s`): **`98.0%`** Acc/F1 (`0` tokens)
 - `gemini-decision-1` zero-shot: **`94.0%`** (`29,505` tokens)
-- Hybrid (`LR -> Decision-1` on `20%` of items): **`98.0%`**, `5.66s`, `5,737` tokens (**`-80.6%`** tokens)
+- Hybrid (`LR -> Decision-1` on `10/50` = `20%`): **`98.0%`**, `5.66s`, `5,737` tokens (**`-80.6%`** tokens)
 
 `Scope: BYOK (Google AI Studio key in browser); no automated unit test suite tracked yet.`
 
@@ -100,7 +100,7 @@ APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-ju
 ## Trajectory
 
 - **Dec 2025 – Present · Applied AI Engineer / Data Scientist, DataNeurus:** Evidence-linked document automation (BRDs/FS/TS), multi-tenant enterprise search (BM25 + dense vectors, reranking, Milvus, semantic cache up to 90% faster on repeat queries in internal tests), self-service AutoML, and GCP demand forecasting for a U.S. utility client.
-- **Oct 2024 – Nov 2025 · Retail Analytics & AI, Landmark Group Data Labs:** Vertex AI / BigQuery ML demand forecasting across 200+ retail SKUs (+15% accuracy over baseline), image-embedding catalog similarity across 180K+ product images (40% less manual review), RFM segmentation, and governed Text-to-SQL. *2× Data Labs Spot Awards (Q3 & Q4 FY 2024-25).*
+- **Oct 2024 – Nov 2025 · Retail Analytics & AI, Landmark Group Data Labs:** Vertex AI / BigQuery ML demand forecasting across 200+ retail SKUs (+15% accuracy over baseline), image-embedding catalog similarity across 180K+ product images (40% less manual review), RFM segmentation, and governed Text-to-SQL. *2× Data Labs Spot Awards (Q3 & Q4 FY 2024–25).*
 - **Jun 2022 – Dec 2023 · Project Controls & Planning, Larsen & Toubro:** Coordinated 3,000+ schedule activities on a ₹2,000 crore residential project using Monte Carlo uncertainty modeling, 4D BIM, and Power BI reporting (40% faster weekly executive reporting cycle).
 
 *Credentials: Scaler Specialized Program in DS & ML (Top 1% nationwide, 100% problem-solving score, Jul 2024) · PGP, Advanced Construction Management, NICMAR Hyderabad (2022, CGPA 9.37) · B.E., Civil Engineering, SSN College of Engineering Chennai (2020, CGPA 7.74).*
@@ -108,7 +108,7 @@ APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-ju
 ---
 
 <details>
-<summary><b>Course labs, guides & older notebooks (2024-2025)</b></summary>
+<summary><b>Course labs, guides & older notebooks (2024–2025)</b></summary>
 
 **Labs & guides**
 - [multi-agent-system](https://github.com/sabarish-ss/multi-agent-system): Course-derived Google ADK and MCP study lab (19 demos, 7 companion notes).
@@ -120,7 +120,7 @@ APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-ju
 - [document-intelligence](https://github.com/sabarish-ss/document-intelligence): Contract JSON extraction with field P/R.
 - [conversation-intelligence](https://github.com/sabarish-ss/conversation-intelligence): Diarized audio to structured JSON.
 
-**Earlier DS & analytics notebooks (2024-2025)**
+**Earlier DS & analytics notebooks (2024–2025)**
 - *Risk, churn & fraud:* [loan-default-analysis](https://github.com/sabarish-ss/loan-default-analysis), [Predictive-Analysis-for-Fraudulent-Transactions](https://github.com/sabarish-ss/Predictive-Analysis-for-Fraudulent-Transactions), [telecom_churn](https://github.com/sabarish-ss/telecom_churn), [ola_driver_attrition_analysis](https://github.com/sabarish-ss/ola_driver_attrition_analysis).
 - *Business, recommenders & exploratory:* [ecommerce_business_analytics](https://github.com/sabarish-ss/ecommerce_business_analytics), [content-based-recommender-system](https://github.com/sabarish-ss/content-based-recommender-system), [LoanDataAnalytics](https://github.com/sabarish-ss/LoanDataAnalytics), [NPS-Analysis-with-NumPy](https://github.com/sabarish-ss/NPS-Analysis-with-NumPy).
 
