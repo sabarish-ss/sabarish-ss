@@ -42,8 +42,8 @@ def api_graphql(query: str) -> dict:
 def render(t: dict[str, str], public_repos: int, commits_yr: int, contrib_yr: int, py_repos: int, updated: str) -> str:
     cards = [
         (30, "PUBLIC REPOS", str(public_repos), "curated · 0 leaked secrets", t["violet"]),
-        (246, "COMMITS (12M)", str(commits_yr), "organic public activity", t["green"]),
-        (462, "CONTRIBUTIONS", str(contrib_yr), "last 12 months", t["blue"]),
+        (246, "PUBLIC COMMITS", str(commits_yr), "last 12m · organic", t["green"]),
+        (462, "PUBLIC CONTRIBS", str(contrib_yr), "excludes private repos", t["blue"]),
         (678, "PYTHON SYSTEMS", str(py_repos), "src/ · tests · Docker · IaC", t["violet"]),
     ]
     c_svg = "".join(
