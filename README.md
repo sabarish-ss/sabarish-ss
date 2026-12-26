@@ -8,13 +8,14 @@
 
 <p align="center">
   <a href="https://sabarish-ss.github.io">Portfolio</a> &nbsp;&middot;&nbsp;
+  <a href="https://decision-systems-ss.vercel.app">Decision Systems</a> &nbsp;&middot;&nbsp;
   <a href="https://sabarish-ss.github.io/continuous-learning/">Field Notes</a> &nbsp;&middot;&nbsp;
   <a href="https://www.linkedin.com/in/sabarish-ss/">LinkedIn</a> &nbsp;&middot;&nbsp;
   <a href="mailto:sabarish.analytics@gmail.com">Email</a>
 </p>
 
 <p align="center">
-  <sub>Before AI engineering, I worked in mega-scale project &amp; risk operations — where schedule slips and bad assumptions actually hurt. I brought that same habit here: <b>transparent heuristics, explicit failure boundaries, and systems you can inspect.</b></sub>
+  <sub>AI Engineer focused on <b>calibrated decision gates, explicit failure boundaries, and systems you can inspect.</b></sub>
 </p>
 
 ---
@@ -33,7 +34,7 @@
 | :--- | :--- | :--- |
 | **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | Hybrid retrieval (`pgvector` HNSW + `tsvector` GIN fused via SQL RRF) and MCP inside one Postgres instance — simpler Docker ops over multi-DB scale, with explicit refusal when relevance drops. | *Golden-eval pattern.* Benchmark deltas aren't wired into CI yet. |
 | **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Evaluation harness + judge rubric beside a zero-API-key `--mock` mode (`3/3 mock CI PASS`) — fast deterministic release gates over live-model PR coverage. | *Mock-CI gate.* Catches harness &amp; wiring regressions, not live LLM drift. |
-| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass calibrated probability scoring in `decision_kit/` (`8 .py` + `11` notebooks) instead of multi-step agent loops — predictable thresholds and inspectable math. | *Hybrid library &amp; notebooks.* No deployed HTTP service yet. |
+| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | Single-pass calibrated probability scoring (`gemini-decision-1`, `0` output tokens) with `decision_kit/` (`8 .py`), `11` notebooks, and a live Next.js workbench (**[decision-systems-ss.vercel.app](https://decision-systems-ss.vercel.app)**, `POST /api/decide` + `GET /api/health`). | *Live BYOK workbench.* Requires a Google AI Studio key (`sessionStorage`); BBC benchmark stays offline. |
 | **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Declarative Terraform (`dev`/`qa`/`prod`), BigQuery, Vertex AI, and Cloud Run pipeline with `6` automated tests and Docker — reproducible infra over console clicks. | *IaC blueprint.* Default branch is `dev`. |
 | **[`ontology`](https://github.com/sabarish-ss/ontology)** | 6-notebook visual field guide turning abstract ontologies and structured schemas into flowcharts and runnable examples. | *Visual guide.* Teaching artifact, not a runtime package. |
 | **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** | Interactive AI engineering study guides and structured notes published live on **[GitHub Pages](https://sabarish-ss.github.io/continuous-learning/)**. | *Live reference hub.* Continuously edited. |
