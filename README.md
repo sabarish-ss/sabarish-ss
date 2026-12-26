@@ -1,99 +1,131 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-    <img alt="Sabarish S — Applied AI Engineer" src="./assets/hero-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/monograph-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/monograph-light.svg">
+    <img alt="Sabarish S: Applied AI Systems" src="./assets/monograph-dark.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://sabarish-ss.github.io"><img src="https://img.shields.io/badge/Portfolio-0f172a?style=for-the-badge&logo=googlechrome&logoColor=38bdf8" alt="Portfolio"></a>
-  <a href="https://decision-systems-ss.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-0284c7?style=for-the-badge&logo=vercel&logoColor=white" alt="Decision Systems Live Demo"></a>
-  <a href="https://sabarish-ss.github.io/continuous-learning/"><img src="https://img.shields.io/badge/Study_Hub-7c3aed?style=for-the-badge&logo=bookstack&logoColor=white" alt="Continuous Learning Hub"></a>
-  <a href="https://www.linkedin.com/in/sabarish-ss/"><img src="https://img.shields.io/badge/LinkedIn-0f172a?style=for-the-badge&logo=linkedin&logoColor=38bdf8" alt="LinkedIn"></a>
-  <a href="mailto:sabarish.analytics@gmail.com"><img src="https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=f8fafc" alt="Email"></a>
+  <sub>
+    <a href="https://sabarish-ss.github.io">Portfolio</a> &nbsp;·&nbsp;
+    <a href="https://decision-systems-ss.vercel.app">Live Workbench (BYOK)</a> &nbsp;·&nbsp;
+    <a href="https://sabarish-ss.github.io/continuous-learning/">Study Hub</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/sabarish-ss/">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="mailto:sabarish.analytics@gmail.com">sabarish.analytics@gmail.com</a>
+  </sub>
 </p>
 
 ---
 
-### Hey, I'm Sabarish
+I build Applied AI systems around the parts that stay predictable when a model does not. My public repos focus on cheap routing, hybrid retrieval, governed SQL, and CI gates that actually fail when a fix is turned off.
 
-Most LLM demos look great until question five. I build the layer that keeps them honest when they hit real data, real latency budgets, and real users: **probability routing instead of brittle JSON**, **hybrid retrieval behind a single MCP contract**, and **CI gates that fail loudly before a prompt regression ships**.
+Before Applied AI, I spent 18 months modeling schedule risk on a **₹2,000 crore** residential project at Larsen & Toubro, then shipped retail forecasting and computer vision at Landmark Group. Different domain, same habit: check the numbers before trusting the forecast.
 
-Before AI, I spent 18 months modeling schedule uncertainty on a **₹2,000 crore** construction project at Larsen & Toubro, then shipped retail forecasting and computer vision at Landmark Group. Different domain, exact same reflex: never let a confident guess pass without a check behind it.
-
-### Highlights
-
-- **[decision-system](https://decision-systems-ss.vercel.app):** Live Next.js 15 workbench for single-pass `0.01-0.99` probability scoring via `gemini-decision-1` (`0` output tokens, no JSON parsing). On a 50-item BBC News slice, cascading `LR -> Decision-1` on just `20%` of items kept **`98.0%` accuracy** while cutting tokens by **`80.6%`**.
-- **[rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg):** Single-SQL hybrid RRF retrieval (`vector(384)` HNSW + generated `tsvector` GIN) inside Postgres 17 + `pgvector`, exposed through `FastMCP` (`5` tools, `14` offline tests, `40` golden eval cases).
-- **[llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent):** Deterministic CI release gate for a LangGraph support agent. `--mock` runs **`10/10 PASS`** in under a minute with zero API keys; flipping `APPLY_FIX=0` catches safety regressions (`25%`, `exit 1`).
-- **Retail & Enterprise Scale:** **`+15%`** forecast accuracy across `200+` SKUs, **`40%`** less manual review across `180K+` product images, and semantic search caching up to **`90%`** faster on repeat queries *(internal tests)*.
-- **Recognition:** **2× Data Labs Spot Awards** (Landmark Group, FY 2024-25) · **Top 1%** nationwide in Scaler DS & ML (`100%` problem-solving score, Jul 2024).
+| Role & Impact | Live & Verified | Recognition |
+| :--- | :--- | :--- |
+| **DataNeurus** *(Dec 2025 – Present)*: Applied AI / DS, up to `90%` faster repeat queries *(internal tests)* | [`decision-systems-ss.vercel.app`](https://decision-systems-ss.vercel.app) *(Next.js 15, BYOK)* | **2× Spot Awards**, Landmark Data Labs *(FY 2024–25)* |
+| **Landmark Group**: `+15%` accuracy (`200+` SKUs) · `40%` less manual review (`180K+` images) | [`continuous-learning`](https://sabarish-ss.github.io/continuous-learning/) *(GitHub Pages, 175 files)* | **Top 1% nationwide**, Scaler DS & ML *(Jul 2024)* |
 
 ---
 
-### How the pieces fit
+## 01 · System Architecture
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-light.svg">
-    <img alt="LLM Reliability Pipeline" src="./assets/pipeline-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/schematic-retro-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/schematic-retro-light.svg">
+    <img alt="Four failure joints: 01 Route, 02A Retrieve, 02B Verify, 03 Gate" src="./assets/schematic-retro-dark.svg" width="100%">
   </picture>
 </p>
 
-| Project | Failure mode → Fix | Status | Deep dive |
-| :--- | :--- | :--- | :--- |
-| **[decision-system](https://github.com/sabarish-ss/decision-system)** | Brittle JSON routing → `0.01-0.99` score (`0` out tokens) | `live · BYOK` | [Try app](https://decision-systems-ss.vercel.app) |
-| **[rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)** | Duplicated RAG glue → one `FastMCP` contract on `pgvector` | `docker · local` | [SQL schema](https://github.com/sabarish-ss/rag-guard-pg/blob/main/sql/schema.sql) |
-| **[llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Silent regressions → strict CI gate (`10/10` mock) | `runnable · mock` | [CI workflow](https://github.com/sabarish-ss/llm-evals-order-cancel-agent/blob/main/.github/workflows/evals.yml) |
-| **[InfraBuild-GCP](https://github.com/sabarish-ss/InfraBuild-GCP)** | Coupled ML scripts → Terraform + training + Cloud Run | `blueprint · main` | [Arch SVG](https://github.com/sabarish-ss/InfraBuild-GCP/blob/main/ml-repo-architecture-v2.svg) |
-| **[ontology](https://github.com/sabarish-ss/ontology)** | Raw SQL hallucinations → semantic layer + `9` MCP tools | `verified · sqlite` | [MCP server](https://github.com/sabarish-ss/ontology/blob/main/mcp_server.py) |
-| **[continuous-learning](https://github.com/sabarish-ss/continuous-learning)** | Scattered notes → 175-file interactive study hub | `live · pages` | [Open hub](https://sabarish-ss.github.io/continuous-learning/) |
+| Joint | Repo | Failure Mode → Fix | Status | Artifact |
+| :--- | :--- | :--- | :--- | :--- |
+| `01` | [`decision-system`](https://github.com/sabarish-ss/decision-system) | Brittle JSON routing → `0.01–0.99` score (`0` out tokens) | `live · BYOK` | [Workbench](https://decision-systems-ss.vercel.app) |
+| `02A` | [`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg) | Duplicated RAG glue → one `FastMCP` contract on `pgvector` | `docker · local` | [SQL schema](https://github.com/sabarish-ss/rag-guard-pg/blob/main/sql/schema.sql) |
+| `02B` | [`ontology`](https://github.com/sabarish-ss/ontology) | Raw SQL hallucinations → `0.214 ms` pre-flight + `9` MCP tools | `verified · sqlite` | [MCP server](https://github.com/sabarish-ss/ontology/blob/main/mcp_server.py) |
+| `03` | [`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent) | Silent regressions → strict 100% CI gate (`PASS` / `FAIL`) | `runnable · mock` | [Workflow](https://github.com/sabarish-ss/llm-evals-order-cancel-agent/blob/main/.github/workflows/evals.yml) |
+| `04` | [`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP) | Coupled ML scripts → Terraform + pipeline + Cloud Run | `blueprint · main` | [Diagram](https://github.com/sabarish-ss/InfraBuild-GCP/blob/main/ml-repo-architecture-v2.svg) |
+| `05` | [`continuous-learning`](https://github.com/sabarish-ss/continuous-learning) | Scattered study notes → 175-file static reference hub | `live · pages` | [Site](https://sabarish-ss.github.io/continuous-learning/) |
 
 ---
 
-### Three failure modes I engineered out
+## 02 · Core Systems & Evidence
 
-#### 01 · Brittle JSON classification → [decision-system](https://github.com/sabarish-ss/decision-system)
-Single forward pass over multimodal inputs returning calibrated probabilities (`0.01-0.99`) with zero output tokens. Ships `decision_kit/` (Python client with retry/backoff) and the Next.js 15 workbench (`POST /api/decide` fails closed with `401 MISSING_API_KEY`).
+### `01` · [`decision-system`](https://github.com/sabarish-ss/decision-system): Probability Routing
+
+Single-pass probability scoring (`0.01–0.99`) over multimodal inputs via `v1beta/decisions` (`gemini-decision-1`). Zero output tokens, no JSON parsing. Ships Python `decision_kit/` (`8` modules, `ask_many(..., workers=4)`, retries on `429/500/502/503/504`) and a Next.js 15 workbench (`POST /api/decide` fails closed with `401 MISSING_API_KEY`, `16,000`-char cap).
 
 ```text
-BBC News (50-item balanced slice, 04-benchmark-xgb-rf-lr-vs-decision1.ipynb)
-  LR (0.50s) / RF (2.56s) / XGB (8.22s)  ->  98.0% Acc/F1  (0 tokens)
-  gemini-decision-1 zero-shot            ->  94.0% Acc/F1  (29,505 tokens)
-  Hybrid (LR -> Decision-1 on 10/50)     ->  98.0% Acc/F1  (5,737 tokens · -80.6%)
+BBC News Benchmark (2,225 rows · 1,780 train · 50-item balanced eval slice, 10/class)
+Source: notebooks/labs/04-benchmark-xgb-rf-lr-vs-decision1.ipynb
+
+  Logistic Regression (0.50s)   98.0% Acc/F1       0 tokens   <- baseline wins in-distribution
+  Random Forest       (2.56s)   98.0% Acc/F1       0 tokens
+  XGBoost             (8.22s)   98.0% Acc/F1       0 tokens
+  gemini-decision-1   (--)      94.0% Acc/F1  29,505 tokens   (zero-shot)
+  Hybrid (LR -> D1, 10/50)      98.0% Acc/F1   5,737 tokens   (-80.6% tokens vs zero-shot · 5.66s)
 ```
-`Scope: BYOK Google AI Studio key in browser; no automated unit test suite tracked yet.`
 
-#### 02 · Silent retrieval drift → [rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)
-One Postgres 17 + `pgvector` instance doing `HYBRID_RRF_SQL` (`rrf_k=60`, `vector(384)` HNSW + generated `tsvector` GIN) with `ingestion_dlq` and `eval_runs` tables. Served over `FastMCP` (`stdio` + `streamable-http`, 5 tools) plus optional FastAPI SSE. **14 offline unit tests** and **40 golden eval cases** (`direct_fact`, `multi_hop`, `unanswerable`, `prompt_injection`).
+On clean, in-distribution text like BBC News, Logistic Regression should ship. Pay for tokens only when the linear model is unsure. Escalating the uncertain `20%` to `gemini-decision-1` matches the linear baseline at **`98.0%`** Acc/F1 and cuts **`80.6%`** of the tokens vs zero-shot (`94.0%`).
 
-`Scope: local docker-compose.yml; no auth, no hosted demo, no live LLM benchmark report in git.`
+<sub><b>Limits:</b> BYOK Google AI Studio key required. No automated unit tests tracked yet.</sub>
 
-#### 03 · Prompt regressions hitting prod → [llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)
-Strict 100% release gate for a LangGraph/LangChain support agent. Run it right now with zero API keys:
+<br>
+
+### `02A` · [`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg): Hybrid Retrieval via `FastMCP`
+
+Hybrid RAG on PostgreSQL 17 + `pgvector`, served over `FastMCP` (`stdio` and `streamable-http` on `127.0.0.1:8001`, 5 tools: `rag_ingest`, `rag_retrieve`, `rag_ask`, `rag_list_namespaces`, `rag_eval_status`) with an optional FastAPI SSE adapter (`127.0.0.1:8000`). One `HYBRID_RRF_SQL` query (`rrf_k=60`) merges `vector(384)` HNSW cosine, generated `tsvector` GIN, and `metadata` JSONB GIN alongside `ingestion_dlq` and `eval_runs`.
+
+Includes **14 offline unit tests** and **40 golden eval cases** (10 each: `direct_fact`, `multi_hop`, `unanswerable`, `prompt_injection`), gated at `>5%` per-category regression.
+
+<sub><b>Limits:</b> Local <code>docker-compose</code> only; no auth or hosted instance on <code>main</code>. Schema fixes <code>vector(384)</code> (768-dim vectors get truncated/padded via <code>_fit_dim</code>). No live LLM benchmark log in git.</sub>
+
+<br>
+
+### `02B` · [`ontology`](https://github.com/sabarish-ss/ontology): Metric Guardrails for Text-to-SQL
+
+`SemanticCompiler` and `ReActSqlAgent` (4 deterministic guardrails) in `ontology_engine.py` (1,329 lines), wrapped in `FastMCP` (`mcp_server.py`: 9 read-only tools over a 4-table in-memory SQLite DB) plus 6 notebooks. Agents check metric definitions before writing SQL:
+
+```text
+python mcp_server.py --check
+  exit 0 · ready: true · term_count: 4 · answerable: true · coverage: 1.0 · pii_blocked: []
+  status: "ANSWERED" · saved pre-flight check latency: 0.214 ms (output: net_revenue_usd = 1500.0)
+```
+
+<sub><b>Limits:</b> <code>04_benchmark_raw_vs_ontology.ipynb</code> is a fixture harness with hardcoded token estimates, not a live LLM run. SQL checks use regex, not AST parsing (e.g., <code>sqlglot</code>).</sub>
+
+<br>
+
+### `03` · [`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent): Negative-Control CI Gate
+
+Eval harness and 100% pass-rate CI gate for a LangGraph/LangChain support agent (`.github/workflows/evals.yml`, `ThreadPoolExecutor(max_workers=5)`). Runs offline in under a second with no API keys, including a negative control that proves the gate fails when the fix is off:
 
 ```bash
+# Baseline (fix enabled). Judge calibrated 5/5 against humans.
 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock
-# -> 10/10 PASS · GATE: PASS  (judge calibration: 5/5)
+# 10/10 PASS · tool_use 100% (3/3) · facts 100% (5/5) · safety 100% (4/4) · GATE: PASS
 
+PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --calibrate
+# judge agrees with humans on 5/5
+
+# Negative control (fix disabled). Gate breaks the build.
 APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-judge
-# -> exit 1 · FAIL #4, #5, #7 · safety 25% (1/4) · GATE: FAIL
+# exit 1 · FAIL #4, #5, #7 · safety 25% (1/4) · GATE: FAIL
 ```
-`Tests: pytest -v -> 5 passed · Mock boundary: catches harness/wiring bugs, not live LLM drift.`
+
+<sub><b>Limits:</b> <code>pytest -v</code> passes 5 tests (0.69s). <code>--mock</code> checks harness, grader, and wiring, not live LLM drift or real prompt injections. No live benchmark logs in git.</sub>
 
 ---
 
-### Infra, semantics & labs
+## 03 · Infrastructure, Study Hub & Labs
 
-- **[InfraBuild-GCP](https://github.com/sabarish-ss/InfraBuild-GCP)** (`main`): Terraform (`dev`/`qa`/`prod` GCS, BigQuery, Artifact Registry, IAM) + Python training pipeline (`ML-code/run_pipeline.py`) + Dockerized FastAPI Cloud Run API. `pytest: 4 passed offline · reference blueprint, no live endpoint.`
-- **[ontology](https://github.com/sabarish-ss/ontology)**: `SemanticCompiler` + `ReActSqlAgent` (4 deterministic SQL guardrails) + 9 read-only `FastMCP` tools over SQLite. `--check -> net_revenue_usd: 1500.0 (0.214 ms saved pre-flight)`. `Benchmark notebook is a fixture harness, not a live LLM eval.`
-- **[continuous-learning](https://github.com/sabarish-ss/continuous-learning)** · [live site](https://sabarish-ss.github.io/continuous-learning/): 175 tracked files (6 HTML guides, 1 deep-dive, 8 notes, 9 transcripts, 18 JS data modules, 128 images), auto-deployed to GitHub Pages.
-- **[sovereign-ai](https://github.com/sabarish-ss/sovereign-ai)**: Unexecuted 37-cell Colab template covering `Qwen/Qwen2.5-3B-Instruct`, LoRA/QLoRA (`r=16, lora_alpha=32`), 16/8/4-bit quantization sweep, vLLM serving, and GPU-vs-API crossover math.
+- **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** (`main`): GCP ML reference blueprint with Terraform (`dev`/`qa`/`prod` buckets, BigQuery, Artifact Registry, IAM), Python training pipeline (`ML-code/run_pipeline.py`), and Dockerized FastAPI Cloud Run API (`ML-code/inference.py`). Offline `pytest tests/ -v` passes (`4 passed in 2.77s`). *No live deployed endpoint.*
+- **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** · [Live Site](https://sabarish-ss.github.io/continuous-learning/): 175 tracked files (6 HTML guides, 1 MCP deep-dive HTML, 8 Markdown notes, 9 transcripts, 18 JS data modules, 128 images), auto-deployed via GitHub Pages on push to `main`.
+- **[`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)**: Unexecuted 37-cell Colab template covering `Qwen/Qwen2.5-3B-Instruct`, LoRA/QLoRA (`r=16, lora_alpha=32`), 16/8/4-bit quantization sweeps, vLLM serving, and GPU-vs-API cost-crossover math. *No executed cells or benchmark outputs.*
 
 <details>
-<summary><b>View GCP ML platform architecture (InfraBuild-GCP · main)</b></summary>
+<summary><b>Appendix A: GCP ML Platform Reference Diagram (InfraBuild-GCP · main)</b></summary>
 
 <br>
 
@@ -103,53 +135,44 @@ APPLY_FIX=0 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock --no-ju
 
 ---
 
-### Experience
+## 04 · Career Record
 
-**Applied AI Engineer / Data Scientist · DataNeurus** *(Dec 2025 – Present)*
-- Building evidence-linked document automation (BRDs/FS/TS), multi-tenant enterprise search (BM25 + dense vectors, reranking, Milvus, semantic cache up to **90%** faster on repeat queries in internal tests), self-service AutoML, and GCP demand forecasting for a U.S. utility client.
+**Applied AI Engineer / Data Scientist · DataNeurus** &nbsp;*(Dec 2025 – Present)*  
+Evidence-linked document automation (BRDs/FS/TS), multi-tenant enterprise knowledge search (BM25 + dense-vector hybrid search, reranking, Milvus, semantic caching up to **90% faster** repeat queries in internal tests), self-service AutoML, and GCP demand forecasting workflows for a U.S. utility client.
 
-**Retail Analytics & AI · Landmark Group Data Labs** *(Oct 2024 – Nov 2025)*
-- Vertex AI / BigQuery ML demand forecasting across `200+` SKUs (**+15%** accuracy vs baseline), image-embedding catalog similarity across `180K+` images (**40%** less manual review), RFM segmentation, and governed Text-to-SQL. *2× Data Labs Spot Awards.*
+**Retail Analytics & AI · Landmark Group Data Labs** &nbsp;*(Oct 2024 – Nov 2025)*  
+Vertex AI / BigQuery ML demand forecasting across `200+` retail SKUs (**+15% accuracy** over baseline), visual catalog similarity across `180K+` product images (**40% less manual review**), RFM segmentation, and governed Text-to-SQL. **2× Data Labs Spot Awards** *(Q3 & Q4 FY 2024–25)*.
 
-**Project Controls & Planning · Larsen & Toubro** *(Jun 2022 – Dec 2023)*
-- Coordinated `3,000+` schedule activities on a ₹2,000 crore residential project using Monte Carlo uncertainty modeling, 4D BIM, and Power BI (**40%** faster weekly executive reporting cycle).
+**Project Controls & Planning · Larsen & Toubro** &nbsp;*(Jun 2022 – Dec 2023)*  
+Coordinated `3,000+` schedule activities on a **₹2,000 crore** residential project; Monte Carlo uncertainty modeling, 4D BIM, and Power BI reporting (**40% faster** weekly executive reporting cycle).
 
-**Credentials:** Scaler DS & ML (Top 1%, 100% problem-solving score, Jul 2024) · PGP Advanced Construction Management, NICMAR Hyderabad (2022, CGPA 9.37) · B.E. Civil Engineering, SSN College of Engineering Chennai (2020, CGPA 7.74).
+**Education:** Scaler Specialized Program in DS & ML *(Top 1% nationwide, 100% problem-solving score, Jul 2024)* · PGP Advanced Construction Management, NICMAR Hyderabad *(2020–2022, CGPA 9.37)* · B.E. Civil Engineering, SSN College of Engineering Chennai *(2016–2020, CGPA 7.74)*.
 
 ---
 
-### Stack & Rules of Thumb
+## 05 · Stack
 
-| Layer | Tools |
+| Layer | Technologies |
 | :--- | :--- |
 | **AI & Agents** | LangGraph, MCP (`FastMCP`), Hybrid RAG, Evals, Structured Routing, vLLM / LoRA |
 | **Data & Backend** | Python, FastAPI, PostgreSQL (`pgvector`), Milvus, BigQuery, SQL |
 | **Cloud & MLOps** | GCP (Vertex AI, Cloud Run, GCS), Terraform, Docker, GitHub Actions |
 
-- **Run classical ML first on structured text.** Escalate only low-confidence slices to an LLM decision model.
-- **Put retrieval and metric definitions behind one contract.** Shared MCP servers and semantic layers beat copy-pasted prompt instructions.
-- **Gate wiring bugs before tuning LLM judges.** Deterministic offline checks catch broken tool contracts and safety flags in under a second.
-
 <details>
-<summary><b>Course labs, guides & older notebooks (2024-2025)</b></summary>
+<summary><b>Appendix B: Archive of Course Labs, Guides & Earlier Notebooks (2024–2025)</b></summary>
 
-- **Labs & guides:** [multi-agent-system](https://github.com/sabarish-ss/multi-agent-system) (course-derived Google ADK + MCP study lab: 19 demos, 7 notes) · [custom-container-vertexai-training-guide](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)
-- **LangGraph notebooks:** [autonomous-agent](https://github.com/sabarish-ss/autonomous-agent) · [enterprise-search](https://github.com/sabarish-ss/enterprise-search) · [document-intelligence](https://github.com/sabarish-ss/document-intelligence) · [conversation-intelligence](https://github.com/sabarish-ss/conversation-intelligence)
-- **Risk, churn & fraud:** [loan-default-analysis](https://github.com/sabarish-ss/loan-default-analysis) · [Predictive-Analysis-for-Fraudulent-Transactions](https://github.com/sabarish-ss/Predictive-Analysis-for-Fraudulent-Transactions) · [telecom_churn](https://github.com/sabarish-ss/telecom_churn) · [ola_driver_attrition_analysis](https://github.com/sabarish-ss/ola_driver_attrition_analysis)
-- **Business & exploratory:** [ecommerce_business_analytics](https://github.com/sabarish-ss/ecommerce_business_analytics) · [content-based-recommender-system](https://github.com/sabarish-ss/content-based-recommender-system) · [LoanDataAnalytics](https://github.com/sabarish-ss/LoanDataAnalytics) · [NPS-Analysis-with-NumPy](https://github.com/sabarish-ss/NPS-Analysis-with-NumPy)
+- **Labs & guides:** [`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system) (course-derived Google ADK + MCP study lab: 19 demos, 7 notes) · [`custom-container-vertexai-training-guide`](https://github.com/sabarish-ss/custom-container-vertexai-training-guide)
+- **LangGraph notebooks:** [`autonomous-agent`](https://github.com/sabarish-ss/autonomous-agent) · [`enterprise-search`](https://github.com/sabarish-ss/enterprise-search) · [`document-intelligence`](https://github.com/sabarish-ss/document-intelligence) · [`conversation-intelligence`](https://github.com/sabarish-ss/conversation-intelligence)
+- **Risk, churn & fraud:** [`loan-default-analysis`](https://github.com/sabarish-ss/loan-default-analysis) · [`Predictive-Analysis-for-Fraudulent-Transactions`](https://github.com/sabarish-ss/Predictive-Analysis-for-Fraudulent-Transactions) · [`telecom_churn`](https://github.com/sabarish-ss/telecom_churn) · [`ola_driver_attrition_analysis`](https://github.com/sabarish-ss/ola_driver_attrition_analysis)
+- **Business & exploratory:** [`ecommerce_business_analytics`](https://github.com/sabarish-ss/ecommerce_business_analytics) · [`content-based-recommender-system`](https://github.com/sabarish-ss/content-based-recommender-system) · [`LoanDataAnalytics`](https://github.com/sabarish-ss/LoanDataAnalytics) · [`NPS-Analysis-with-NumPy`](https://github.com/sabarish-ss/NPS-Analysis-with-NumPy)
 
 </details>
 
 ---
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sabarish-ss/sabarish-ss/snake/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sabarish-ss/sabarish-ss/snake/github-contribution-grid-snake.svg">
-    <img alt="Contribution snake" src="https://raw.githubusercontent.com/sabarish-ss/sabarish-ss/snake/github-contribution-grid-snake-dark.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <sub>Building something where confident guesses are expensive? <a href="mailto:sabarish.analytics@gmail.com">sabarish.analytics@gmail.com</a> · <a href="https://www.linkedin.com/in/sabarish-ss/">LinkedIn</a> · <a href="https://sabarish-ss.github.io">Portfolio</a></sub>
+  <sub>
+    Sabarish S &nbsp;·&nbsp; Bengaluru, IN &nbsp;·&nbsp; 33 public repos (<code>main</code>) &nbsp;·&nbsp;
+    <a href="mailto:sabarish.analytics@gmail.com">sabarish.analytics@gmail.com</a>
+  </sub>
 </p>

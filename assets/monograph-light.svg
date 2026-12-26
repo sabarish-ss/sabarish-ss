@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" role="img" aria-label="Sabarish S — Applied AI Systems">
+  <defs>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    </style>
+    <pattern id="gridLight" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d8d2c6" stroke-width="0.6" opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <!-- Base archival warm parchment canvas -->
+  <rect x="0" y="0" width="900" height="210" fill="#f6f3ec"/>
+  <rect x="0.5" y="0.5" width="899" height="209" fill="none" stroke="#d8d2c6" stroke-width="1"/>
+
+  <!-- Subtle drafting grid restricted to right quadrant -->
+  <rect x="612" y="46" width="287" height="130" fill="url(#gridLight)"/>
+
+  <!-- Corner registration ticks -->
+  <path d="M 0 12 L 12 12 M 12 0 L 12 12" fill="none" stroke="#c2bbb0" stroke-width="0.8"/>
+  <path d="M 900 12 L 888 12 M 888 0 L 888 12" fill="none" stroke="#c2bbb0" stroke-width="0.8"/>
+  <path d="M 0 198 L 12 198 M 12 210 L 12 198" fill="none" stroke="#c2bbb0" stroke-width="0.8"/>
+  <path d="M 900 198 L 888 198 M 888 210 L 888 198" fill="none" stroke="#c2bbb0" stroke-width="0.8"/>
+
+  <!-- Top header strip -->
+  <rect x="36" y="20" width="6" height="6" fill="#c44121"/>
+  <text x="50" y="27" class="mono" font-size="10" letter-spacing="1.4" fill="#5c574e">BENGALURU, IN</text>
+  <line x1="172" y1="17" x2="172" y2="29" stroke="#d8d2c6" stroke-width="1"/>
+  <text x="184" y="27" class="mono" font-size="10" letter-spacing="1.4" fill="#5c574e">PORTFOLIO INDEX</text>
+
+  <text x="864" y="27" class="mono" font-size="10" letter-spacing="1.2" text-anchor="end" fill="#141311">VERIFIED · DEC 2026</text>
+
+  <!-- Primary horizontal divider -->
+  <line x1="0" y1="46" x2="900" y2="46" stroke="#d8d2c6" stroke-width="1"/>
+  <!-- Vertical column rule separating wordmark & emblem -->
+  <line x1="612" y1="46" x2="612" y2="176" stroke="#d8d2c6" stroke-width="1"/>
+
+  <!-- Left editorial column -->
+  <text x="36" y="106" class="serif" font-size="52" font-weight="400" letter-spacing="-0.8" fill="#141311">Sabarish S</text>
+  <text x="584" y="106" class="mono" font-size="10.5" letter-spacing="1.6" text-anchor="end" fill="#c44121">APPLIED AI SYSTEMS</text>
+
+  <!-- Single Braun / vermilion accent bar -->
+  <rect x="36" y="120" width="48" height="2" fill="#c44121"/>
+
+  <!-- Technical thesis -->
+  <text x="36" y="145" class="mono" font-size="12" letter-spacing="0.1" fill="#5c574e">Probability routing, hybrid retrieval behind one MCP contract,</text>
+  <text x="36" y="162" class="mono" font-size="12" letter-spacing="0.1" fill="#5c574e">and deterministic release gates that fail before regressions ship.</text>
+
+  <!-- Right geometric drafting emblem (calm, static, zero gimmick) -->
+  <g transform="translate(756, 114)">
+    <!-- Outer crosshairs (broken cleanly away from degree labels) -->
+    <line x1="-64" y1="0" x2="-18" y2="0" stroke="#c2bbb0" stroke-width="0.9"/>
+    <line x1="18" y1="0" x2="64" y2="0" stroke="#c2bbb0" stroke-width="0.9"/>
+    <line x1="0" y1="-46" x2="0" y2="-18" stroke="#c2bbb0" stroke-width="0.9"/>
+    <line x1="0" y1="18" x2="0" y2="46" stroke="#c2bbb0" stroke-width="0.9"/>
+
+    <!-- Diagonal drafting reference axes -->
+    <line x1="-42" y1="-42" x2="42" y2="42" stroke="#d8d2c6" stroke-width="0.6" stroke-dasharray="2 3"/>
+    <line x1="-42" y1="42" x2="42" y2="-42" stroke="#d8d2c6" stroke-width="0.6" stroke-dasharray="2 3"/>
+
+    <!-- Concentric calibration rings -->
+    <circle cx="0" cy="0" r="42" fill="none" stroke="#c2bbb0" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#d8d2c6" stroke-width="0.8" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#5c574e" stroke-width="0.8"/>
+
+    <!-- Vermilion quadrant arc (top-right calibration sweep) -->
+    <path d="M 0 -42 A 42 42 0 0 1 42 0" fill="none" stroke="#c44121" stroke-width="1.8"/>
+
+    <!-- Axis tick marks -->
+    <line x1="-46" y1="-3" x2="-46" y2="3" stroke="#5c574e" stroke-width="0.8"/>
+    <line x1="46" y1="-3" x2="46" y2="3" stroke="#5c574e" stroke-width="0.8"/>
+    <line x1="-3" y1="-46" x2="3" y2="-46" stroke="#5c574e" stroke-width="0.8"/>
+    <line x1="-3" y1="46" x2="3" y2="46" stroke="#5c574e" stroke-width="0.8"/>
+
+    <!-- Center optical target -->
+    <circle cx="0" cy="0" r="6" fill="none" stroke="#c44121" stroke-width="0.8" opacity="0.4"/>
+    <circle cx="0" cy="0" r="2.5" fill="#c44121"/>
+
+    <!-- Micro drafting labels (clear of crosshair lines) -->
+    <text x="72" y="3.5" class="mono" font-size="9.5" fill="#5c574e">90</text>
+    <text x="-72" y="3.5" class="mono" font-size="9.5" text-anchor="end" fill="#5c574e">270</text>
+    <text x="0" y="-52" class="mono" font-size="9.5" text-anchor="middle" fill="#5c574e">00</text>
+    <text x="108" y="-48" class="mono" font-size="9.5" text-anchor="end" fill="#5c574e">FIG. 01</text>
+  </g>
+
+  <!-- Bottom hairline & footer strip -->
+  <line x1="0" y1="176" x2="900" y2="176" stroke="#d8d2c6" stroke-width="1"/>
+  <text x="36" y="196" class="mono" font-size="9.5" letter-spacing="1.0" fill="#5c574e">DATANEURUS · EX-LANDMARK · EX-L&amp;T</text>
+  <line x1="354" y1="186" x2="354" y2="198" stroke="#d8d2c6" stroke-width="1"/>
+  <text x="370" y="196" class="mono" font-size="9.5" letter-spacing="1.0" fill="#5c574e">33 PUBLIC REPOS · MAIN ONLY</text>
+  <text x="864" y="196" class="mono" font-size="9.5" letter-spacing="1.0" text-anchor="end" fill="#141311">01 ROUTE / 02 VERIFY / 03 GATE</text>
+</svg>
