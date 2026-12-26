@@ -29,7 +29,7 @@ Public repositories, each documented with what runs today and where its limits s
 | [`decision-system`](https://github.com/sabarish-ss/decision-system) | Single-pass probability routing (0.01–0.99, zero output tokens) | [Live workbench](https://decision-systems-ss.vercel.app) (bring-your-own-key) |
 | [`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg) | Hybrid retrieval on PostgreSQL 17 and `pgvector` over MCP | Local `docker-compose`, 14 unit tests |
 | [`ontology`](https://github.com/sabarish-ss/ontology) | Metric definitions and guardrails for Text-to-SQL over MCP | Verified local SQLite smoke check |
-| [`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate) | Zero-dependency CI release gate and reusable GitHub Action for AI agents | 15 tests passing, runnable offline (`--mock`) |
+| [`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate) | Zero-dependency CI release gate and reusable GitHub Action for AI agents | [Live playground](https://sabarish-ss.github.io/agent-eval-gate/), 15 tests passing, runnable offline (`--mock`) |
 | [`infrabuild-gcp`](https://github.com/sabarish-ss/infrabuild-gcp) | Google Cloud Platform (GCP) blueprint with Terraform and Cloud Run | Reference blueprint, 4 tests passing |
 | [`continuous-learning`](https://github.com/sabarish-ss/continuous-learning) | Static reference hub of AI engineering notes and guides | [Live site](https://sabarish-ss.github.io/continuous-learning/) (175 files) |
 
@@ -79,7 +79,7 @@ In the verified smoke check (`python mcp_server.py --check`), the server exits `
 
 ### [`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate)
 
-Zero-dependency, stdlib-only CI release gate for AI agents. Pairs deterministic tool-call, policy, latency, and token checks with a pluggable binary judge calibrated against human labels, plus a reusable GitHub Action that posts Markdown reports directly to PR summaries. Ships with a negative-control LangGraph example (`APPLY_FIX=0` exits `1` on safety regression) and 15 offline tests.
+Zero-dependency, stdlib-only CI release gate for AI agents ([live playground](https://sabarish-ss.github.io/agent-eval-gate/)). Pairs deterministic tool-call, policy, latency, and token checks with a pluggable binary judge calibrated against human labels, plus a reusable GitHub Action that posts Markdown reports directly to PR summaries. Ships with a negative-control LangGraph example (`APPLY_FIX=0` exits `1` on safety regression) and 15 offline tests.
 
 ```bash
 # Baseline (fix enabled)
