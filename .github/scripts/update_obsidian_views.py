@@ -188,10 +188,10 @@ def make_masthead(t: dict[str, str]) -> str:
   <line x1="0" y1="139" x2="900" y2="139" stroke="{t["line"]}" stroke-width="1"/>
 
   <!-- Left: warm nameplate & plain-English thesis -->
-  <text x="12" y="24" font-family="{MONO}" font-size="9.5" fill="{t["dim"]}" letter-spacing="0.8">BANGALORE &middot; FROM MEGA-SCALE RISK OPS TO AI SYSTEMS</text>
+  <text x="12" y="24" font-family="{MONO}" font-size="9.5" fill="{t["dim"]}" letter-spacing="0.8">BANGALORE · FROM MEGA-SCALE RISK OPS TO AI SYSTEMS</text>
   <text x="12" y="72" font-family="{SANS}" font-size="40" font-weight="700" letter-spacing="-1.1" fill="{t["ink"]}">Sabarish S</text>
-  <text x="12" y="100" font-family="{SANS}" font-size="15.5" font-weight="400" fill="{t["muted"]}">I build AI systems that check their own work &#8212; and say &ldquo;I don&#8217;t know&rdquo; instead of bluffing.</text>
-  <text x="12" y="122" font-family="{MONO}" font-size="10" fill="{t["dim"]}">clarity over hype &middot; explicit tradeoffs &middot; reproducible infrastructure</text>
+  <text x="12" y="100" font-family="{SANS}" font-size="15.5" font-weight="400" fill="{t["muted"]}">I build AI systems that check their own work — and say “I don’t know” instead of bluffing.</text>
+  <text x="12" y="122" font-family="{MONO}" font-size="10" fill="{t["dim"]}">clarity over hype · explicit tradeoffs · reproducible infrastructure</text>
 
   <!-- Right: tiny static Obsidian 4-node constellation -->
   <g>
@@ -226,7 +226,7 @@ def make_schematic(t: dict[str, str]) -> str:
     for x, idx, step, repo, desc, gate in nodes:
         n_svg.append(
             f'<rect x="{x}" y="48" width="192" height="122" rx="4" fill="{t["surface"]}" stroke="{t["line"]}" stroke-width="1"/>'
-            f'<text x="{x + 14}" y="70" font-family="{MONO}" font-size="9.5" fill="{t["amber"]}" font-weight="700">{idx} &middot; {step}</text>'
+            f'<text x="{x + 14}" y="70" font-family="{MONO}" font-size="9.5" fill="{t["amber"]}" font-weight="700">{idx} · {step}</text>'
             f'<text x="{x + 14}" y="94" font-family="{MONO}" font-size="11.2" font-weight="700" fill="{t["ink"]}">{repo}</text>'
             f'<text x="{x + 14}" y="114" font-family="{SANS}" font-size="11" fill="{t["muted"]}">{desc}</text>'
             f'<line x1="{x + 14}" y1="130" x2="{x + 178}" y2="130" stroke="{t["line_soft"]}" stroke-width="1"/>'
@@ -313,7 +313,7 @@ def make_focus_radar(t: dict[str, str], s: dict) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="Public repo focus distribution radar">
   <rect width="900" height="280" fill="{t["bg"]}"/>
   <text x="12" y="24" font-family="{MONO}" font-size="10" font-weight="700" fill="{t["ink"]}" letter-spacing="0.6">WHERE RECENT FOCUS GOES</text>
-  <text x="888" y="24" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}" text-anchor="end">public repo focus distribution, not self-graded mastery &middot; updated {s["updated"]}</text>
+  <text x="888" y="24" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}" text-anchor="end">public repo focus distribution, not self-graded mastery · updated {s["updated"]}</text>
   <line x1="12" y1="34" x2="888" y2="34" stroke="{t["line_soft"]}" stroke-width="1"/>
 
   <g>{''.join(rings)}{''.join(spokes)}</g>
@@ -323,7 +323,7 @@ def make_focus_radar(t: dict[str, str], s: dict) -> str:
   <line x1="348" y1="50" x2="348" y2="256" stroke="{t["line_soft"]}" stroke-width="1"/>
   {kpi_svg}
   {''.join(bars)}
-  <text x="376" y="264" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}">latest featured pushes: {latest} &middot; live calendar: {s["contrib_yr"]} public contribs (12m)</text>
+  <text x="376" y="264" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}">latest featured pushes: {latest} · live calendar: {s["contrib_yr"]} public contribs (12m)</text>
 </svg>'''
 
 
@@ -371,11 +371,11 @@ def make_terrain(t: dict[str, str], s: dict) -> str:
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="252" viewBox="0 0 900 252" role="img" aria-label="28-week public contribution terrain">
   <rect width="900" height="252" fill="{t["bg"]}"/>
-  <text x="12" y="24" font-family="{MONO}" font-size="10" font-weight="700" fill="{t["ink"]}" letter-spacing="0.6">SHIPPING TERRAIN &middot; LAST {len(weeks)} WEEKS (PUBLIC)</text>
-  <text x="888" y="24" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}" text-anchor="end">max single day: {s["max_day"]} &middot; self-hosted via GitHub Actions</text>
+  <text x="12" y="24" font-family="{MONO}" font-size="10" font-weight="700" fill="{t["ink"]}" letter-spacing="0.6">SHIPPING TERRAIN · LAST {len(weeks)} WEEKS (PUBLIC)</text>
+  <text x="888" y="24" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}" text-anchor="end">max single day: {s["max_day"]} · self-hosted via GitHub Actions</text>
   <line x1="12" y1="34" x2="888" y2="34" stroke="{t["line_soft"]}" stroke-width="1"/>
   <g>{''.join(cubes)}</g>
-  <text x="12" y="236" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}">elevation = daily public commit density &middot; echoes Monte Carlo surface modeling</text>
+  <text x="12" y="236" font-family="{MONO}" font-size="9.2" fill="{t["dim"]}">elevation = daily public commit density · echoes Monte Carlo surface modeling</text>
   <text x="758" y="236" font-family="{MONO}" font-size="9" fill="{t["dim"]}" text-anchor="end">low</text>
   {swatches}
   <text x="874" y="236" font-family="{MONO}" font-size="9" fill="{t["dim"]}">peak</text>
