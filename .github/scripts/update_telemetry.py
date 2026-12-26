@@ -71,9 +71,9 @@ MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 
 DOMAIN_AXES = [
-    ("RAG &amp; Docs", ("rag", "search", "document", "ontology", "graph", "vector")),
-    ("Agents &amp; MCP", ("agent", "mcp", "conversation", "multi-agent")),
     ("Evals &amp; CI", ("eval", "guard", "test", "cancel")),
+    ("Agents &amp; MCP", ("agent", "mcp", "conversation", "multi-agent")),
+    ("RAG &amp; Docs", ("rag", "search", "document", "ontology", "graph", "vector")),
     ("Decision &amp; ML", ("decision", "lead", "sovereign", "recommend", "fraud", "churn", "loan")),
     ("Cloud &amp; MLOps", ("gcp", "infra", "terraform", "mlops", "vertex", "docker")),
     ("Knowledge", ("continuous-learning", "learning", "guide", "tutorial")),
@@ -168,7 +168,14 @@ def compute_stats(gql_user: dict, rest_repos: list[dict], today: dt.date) -> dic
             active_45d.append((pushed.isoformat(), rname))
     active_45d.sort(reverse=True)
     total_w = sum(weights.values()) or 1.0
-    domain_pcts = [(axis, weights[axis], round(100 * weights[axis] / total_w)) for axis, _ in DOMAIN_AXES]
+    raw_pcts = [(axis, weights[axis], 100.0 * weights[axis] / total_w) for axis, _ in DOMAIN_AXES]
+    floored = [(a, w, int(p), p - int(p)) for a, w, p in raw_pcts]
+    rem = 100 - sum(p for _, _, p, _ in floored)
+    order = sorted(range(len(floored)), key=lambda i: floored[i][3], reverse=True)
+    pct_list = [p for _, _, p, _ in floored]
+    for i in order[:max(0, rem)]:
+        pct_list[i] += 1
+    domain_pcts = [(floored[i][0], floored[i][1], pct_list[i]) for i in range(len(floored))]
 
     return {
         "public_repos": public_repos,
@@ -272,7 +279,7 @@ def render_focus_radar(t: dict[str, str], s: dict) -> str:
     bar_svg = []
     for idx, (axis, _w, pct) in enumerate(sorted_domains):
         y = 148 + idx * 24
-        bw = max(8, int(235 * pct / max(1, sorted_domains[0][2])))
+        bw = 0 if pct == 0 else max(6, int(235 * pct / max(1, sorted_domains[0][2])))
         col = t["green"] if idx == 0 else (t["violet"] if idx < 3 else t["blue"])
         bar_svg.append(
             f'<text x="414" y="{y + 10}" font-family="{MONO}" font-size="10" fill="{t["muted"]}">{axis}</text>'
@@ -399,7 +406,7 @@ def render_neural_contrib(t: dict[str, str], s: dict) -> str:
   <rect x="1" y="1" width="898" height="300" rx="13" fill="url(#isoGlow)"/>
 
   <text x="30" y="34" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{t["ink"]}">NEURAL CONTRIBUTION TERRAIN · LAST {n_weeks} WEEKS (PUBLIC)</text>
-  <text x="870" y="34" font-family="{MONO}" font-size="10" fill="{t["dim"]}" text-anchor="end">max day: {s["max_day"]} · active wks: {s["active_weeks"]}/{s["total_weeks"]}</text>
+  <text x="870" y="34" font-family="{MONO}" font-size="10" fill="{t["dim"]}" text-anchor="end">max day: {s["max_day"]} · yr active wks: {s["active_weeks"]}/{s["total_weeks"]}</text>
   <line x1="30" y1="45" x2="870" y2="45" stroke="{t["border"]}" opacity="0.6"/>
 
   <g>{''.join(cube_svg)}</g>
