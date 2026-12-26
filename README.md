@@ -18,7 +18,7 @@
 ### `[[01 · highlights]]`
 
 - **`rag-guard-pg`** — MCP-first, self-correcting Hybrid RAG in PostgreSQL (`pgvector` HNSW + `tsvector` GIN fused via SQL RRF), `17` Python modules, Docker, golden eval set, and refusal guardrails.
-- **`llm-evals-order-cancel-agent`** — Deterministic eval & CI release-gate suite (**3/3 green GitHub Actions runs**) runnable locally in `< 60s` with **zero API key** (`--mock` mode).
+- **`llm-evals-order-cancel-agent`** — Deterministic eval & CI release-gate suite (**3/3 green GitHub Actions runs**) runnable locally in under `60s` with **zero API key** (`--mock` mode).
 - **`ai-lead-generation`** — Full-stack FastAPI + standalone Angular 19 lead-scoring engine combining deterministic ICP rules with ML propensity models (`25` Python files, `184.5 KB` code).
 - **`InfraBuild-GCP`** — Reproducible ML stack on GCP with Terraform IaC, BigQuery, GCS, Vertex AI, Cloud Run, Dockerfile, and `6` test files.
 - **`decision-system`** — Original `decision_kit/` library (`8` Python modules + `11` notebooks) turning multimodal inputs into calibrated single-pass probability decisions.
@@ -50,12 +50,12 @@
 
 | System | Engineering Proof | Stack |
 | :--- | :--- | :--- |
-| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | 17 `.py` modules · `src/` layout · Docker · golden evals · 3 tests | Python · PostgreSQL · `pgvector` · MCP · FastAPI |
-| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Live green CI (`3/3 PASS`) · human labels · judge rubric · mock mode | Python · LangGraph · GitHub Actions · `pytest` |
-| **[`ai-lead-generation`](https://github.com/sabarish-ss/ai-lead-generation)** | Full-stack · 25 `.py` files (`184 KB`) · architecture docs · tests | FastAPI · Angular 19 · Pydantic · ML |
-| **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Terraform IaC · Dockerfile · 6 tests · 10-part engineering guide | GCP · Terraform · Vertex AI · Cloud Run |
-| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | `decision_kit/` (`8` `.py` modules) · 11 notebooks · XGB/RF/LR benches | Python · Multimodal · Calibration · Jupyter |
-| **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** | 64 `.py` files · 19 runnable agents · 13 design notes | Google ADK · MCP · SQLite · SSE · Streamlit |
+| **[`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg)** | 17 `.py`, Docker, golden evals, 3 tests | Python, `pgvector`, MCP, FastAPI |
+| **[`llm-evals-order-cancel-agent`](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Green CI (`3/3 PASS`), judge rubric, mock mode | Python, LangGraph, Actions, `pytest` |
+| **[`ai-lead-generation`](https://github.com/sabarish-ss/ai-lead-generation)** | Full-stack, 25 `.py` (`184 KB`), docs, tests | FastAPI, Angular 19, Pydantic, ML |
+| **[`InfraBuild-GCP`](https://github.com/sabarish-ss/InfraBuild-GCP)** | Terraform IaC, Docker, 6 tests, 10-part guide | GCP, Terraform, Vertex AI, Cloud Run |
+| **[`decision-system`](https://github.com/sabarish-ss/decision-system)** | `decision_kit/` (`8` `.py`), 11 notebooks, benchmarks | Python, Multimodal, Calibration |
+| **[`multi-agent-system`](https://github.com/sabarish-ss/multi-agent-system)** | 64 `.py`, 19 runnable agents, 13 design notes | Google ADK, MCP, SQLite, SSE |
 
 <details>
 <summary><b>Open secondary vault nodes (labs, templates & guides)</b></summary>
