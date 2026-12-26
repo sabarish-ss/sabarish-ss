@@ -29,7 +29,7 @@ Public repositories, each documented with what runs today and where its limits s
 | [`decision-system`](https://github.com/sabarish-ss/decision-system) | Single-pass probability routing (0.01–0.99, zero output tokens) | [Live workbench](https://decision-systems-ss.vercel.app) (bring-your-own-key) |
 | [`rag-guard-pg`](https://github.com/sabarish-ss/rag-guard-pg) | Hybrid retrieval on PostgreSQL 17 and `pgvector` over MCP | Local `docker-compose`, 14 unit tests |
 | [`ontology`](https://github.com/sabarish-ss/ontology) | Metric definitions and guardrails for Text-to-SQL over MCP | Verified local SQLite smoke check |
-| [`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate) | Zero-dependency CI release gate and reusable GitHub Action for AI agents | [Live playground](https://sabarish-ss.github.io/agent-eval-gate/), 15 tests passing, runnable offline (`--mock`) |
+| [`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate) | Zero-dependency CI release gate and reusable GitHub Action for AI agents | [Live playground](https://agent-eval-gate-ss.vercel.app), 15 tests passing, runnable offline (`--mock`) |
 | [`infrabuild-gcp`](https://github.com/sabarish-ss/infrabuild-gcp) | Google Cloud Platform (GCP) blueprint with Terraform and Cloud Run | Reference blueprint, 4 tests passing |
 | [`continuous-learning`](https://github.com/sabarish-ss/continuous-learning) | Static reference hub of AI engineering notes and guides | [Live site](https://sabarish-ss.github.io/continuous-learning/) (175 files) |
 
@@ -79,7 +79,7 @@ In the verified smoke check (`python mcp_server.py --check`), the server exits `
 
 ### [`agent-eval-gate`](https://github.com/sabarish-ss/agent-eval-gate)
 
-Zero-dependency, stdlib-only CI release gate for AI agents ([live playground](https://sabarish-ss.github.io/agent-eval-gate/)). Pairs deterministic tool-call, policy, latency, and token checks with a pluggable binary judge calibrated against human labels, plus a reusable GitHub Action that posts Markdown reports directly to PR summaries. Ships with a negative-control LangGraph example (`APPLY_FIX=0` exits `1` on safety regression) and 15 offline tests.
+Zero-dependency, stdlib-only CI release gate for AI agents ([live playground](https://agent-eval-gate-ss.vercel.app)). Pairs deterministic tool-call, policy, latency, and token checks with a pluggable binary judge calibrated against human labels, plus a reusable GitHub Action that posts Markdown reports directly to pull request summaries. Ships with a negative-control LangGraph example (`APPLY_FIX=0` exits `1` on safety regression) and 15 offline tests (`pytest -v`: 15 passed in 2.23s).
 
 ```bash
 # Baseline (fix enabled)
@@ -101,14 +101,14 @@ APPLY_FIX=0 PYTHONPATH=src:. python -m agent_eval_gate \
 # exit 1 · FAIL #4, #5, #7 · safety 25% (1/4) · GATE: FAIL
 ```
 
-*Known limits: `pytest -v` passes 15 tests (2.23s). Offline `--mock` runs verify grader correctness, calibration plumbing, exit codes, and wiring, not live LLM drift or real prompt-injection resistance. No live benchmark logs are tracked in git.*
+*Known limits: Offline `--mock` runs verify grader correctness, calibration plumbing, exit codes, and wiring, not live LLM drift or real prompt-injection resistance. No live benchmark logs are tracked in git.*
 
 <br>
 
 ## Infrastructure, Study Hub & Notes
 
-- **[`infrabuild-gcp`](https://github.com/sabarish-ss/infrabuild-gcp)**: GCP machine learning reference blueprint with Terraform configurations (`dev`, `qa`, and `prod` buckets, BigQuery, Artifact Registry, and Identity and Access Management), a Python training pipeline (`ML-code/run_pipeline.py`), and a containerised FastAPI service for Cloud Run (`ML-code/inference.py`). Offline `pytest tests/ -v` passes (`4 passed in 2.77s`). Reference blueprint only, with no live deployed endpoint.
-- **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** ([live site](https://sabarish-ss.github.io/continuous-learning/)): A standardised 175-file static study hub deployed via `.github/workflows/deploy-pages.yml` on push to `main`: 4 root files, 6 HTML guides, 1 MCP deep-dive guide, 8 Markdown notes, 9 transcripts, 18 JavaScript data modules, and 128 images.
+- **[`infrabuild-gcp`](https://github.com/sabarish-ss/infrabuild-gcp)**: GCP machine learning reference blueprint with Terraform configurations (`dev`, `qa`, and `prod` buckets, BigQuery, Artifact Registry, and Identity and Access Management), a Python training pipeline (`ML-code/run_pipeline.py`), and a containerised FastAPI service for Cloud Run (`ML-code/inference.py`). Offline `pytest tests/ -v` passes (`4 passed in 2.77s`). No live deployed endpoint.
+- **[`continuous-learning`](https://github.com/sabarish-ss/continuous-learning)** ([live site](https://sabarish-ss.github.io/continuous-learning/)): A standardised 175-file static study hub deployed via `.github/workflows/deploy-pages.yml` on push to `main`: 4 root files, 6 HTML guides, 1 MCP deep-dive guide, 8 Markdown notes, 9 transcripts, 18 JavaScript data modules, 128 images, and 1 CI workflow.
 - **[`sovereign-ai`](https://github.com/sabarish-ss/sovereign-ai)**: An unexecuted 37-cell Colab notebook template exploring `Qwen/Qwen2.5-3B-Instruct`, Low-Rank Adaptation (LoRA) and quantised LoRA (`r=16, lora_alpha=32`), 16/8/4-bit quantisation sweeps, vLLM serving, and GPU-versus-API cost-crossover calculations. Contains zero executed cells and no benchmark outputs.
 
 <details>
@@ -125,7 +125,7 @@ APPLY_FIX=0 PYTHONPATH=src:. python -m agent_eval_gate \
 ## Career
 
 **Applied AI Engineer / Data Scientist, DataNeurus** &nbsp;&middot;&nbsp; *Dec 2025 – Present*  
-Evidence-linked document automation (business requirements, functional, and technical specifications: BRDs, FS, and TS), multi-tenant enterprise knowledge search (BM25 and dense-vector hybrid search, reranking, Milvus, and semantic caching delivering up to **90% faster** repeat queries in internal tests), self-service AutoML, and GCP demand forecasting workflows for a US utility client.
+Evidence-linked document automation (business requirements documents (BRDs), functional specifications (FS), and technical specifications (TS)), multi-tenant enterprise knowledge search (BM25 and dense-vector hybrid search, reranking, Milvus, and semantic caching delivering up to **90% faster** repeat queries in internal tests), self-service AutoML, and GCP demand forecasting workflows for a US utility client.
 
 **Retail Analytics & AI, Landmark Group Data Labs** &nbsp;&middot;&nbsp; *Oct 2024 – Nov 2025*  
 Vertex AI and BigQuery ML demand forecasting across 200+ retail stock-keeping units (**+15% accuracy** over baseline), visual catalogue similarity across 180,000+ product images (**40% less manual review**), Recency, Frequency, and Monetary (RFM) segmentation, and governed Text-to-SQL. Awarded **2× Data Labs Spot Awards** (Q3 and Q4 FY 2024–25).
@@ -160,4 +160,4 @@ Scaler Specialised Programme in Data Science & Machine Learning (Top 1% nationwi
 
 ---
 
-<sub>Built by <a href="https://github.com/sabarish-ss">github.com/sabarish-ss</a></sub>
+<sub>Built by <a href="https://github.com/sabarish-ss">github.com/sabarish-ss</a> &nbsp;&middot;&nbsp; Last updated: 27 December 2026</sub>
