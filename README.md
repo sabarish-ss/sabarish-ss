@@ -1,77 +1,108 @@
-# Hi, I'm Sabarish
+# Sabarish S
 
-Applied AI engineer in Bengaluru. I started in project controls at Larsen & Toubro, moved into retail analytics and computer vision at Landmark Group, and now build enterprise RAG, eval pipelines, and GCP ML workflows.
+Applied AI engineer working on the parts that keep LLM apps reliable: probability routing, hybrid retrieval, and release-gating evals.
 
-In all three fields, confident guesses break things. Most of my public repos tackle the plumbing: [self-correcting hybrid retrieval](https://github.com/sabarish-ss/rag-guard-pg), [probability scores instead of brittle JSON](https://github.com/sabarish-ss/decision-system), and [eval gates that fail a build](https://github.com/sabarish-ss/llm-evals-order-cancel-agent).
+Before moving into retail ML and enterprise AI, I spent 18 months quantifying schedule risk on a ₹2,000 crore construction project. In both worlds, confident guesses break things. My public code puts probabilities, citations, and CI gates where guesswork usually sits.
 
-Stack: Python, FastAPI, PostgreSQL (`pgvector`), Milvus, LangGraph, MCP, BigQuery, Vertex AI, Terraform, Docker.
+Bengaluru · [Portfolio](https://sabarish-ss.github.io) · [Decision Systems](https://decision-systems-ss.vercel.app) · [Study Hub](https://sabarish-ss.github.io/continuous-learning/) · [LinkedIn](https://www.linkedin.com/in/sabarish-ss/) · [Email](mailto:sabarish.analytics@gmail.com)
 
-[Portfolio](https://sabarish-ss.github.io) · [Decision Systems](https://decision-systems-ss.vercel.app) · [Study Hub](https://sabarish-ss.github.io/continuous-learning/) · [LinkedIn](https://www.linkedin.com/in/sabarish-ss/) · [Email](mailto:sabarish.analytics@gmail.com)
+> **Verified impact:** **+15%** forecast accuracy (200+ retail SKUs) · **180K+** product images embedded (**40%** less manual review) · **up to 90%** faster repeat search queries *(internal tests)* · **2×** Data Labs Spot Awards · **Top 1%** Scaler DS & ML
 
 ---
 
-## Things I've built
+## Proof Index
 
-### [rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)
+| Project | Failure mode → Fix | Status | Start here |
+|---|---|---|---|
+| **[decision-system](https://github.com/sabarish-ss/decision-system)** | Brittle JSON routing → single-pass `0.01–0.99` score | `live · BYOK` | [Try app](https://decision-systems-ss.vercel.app) |
+| **[rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)** | Duplicated RAG logic → one MCP contract on `pgvector` | `docker · local` | [Read contract](https://github.com/sabarish-ss/rag-guard-pg) |
+| **[llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)** | Silent agent regressions → CI release gate (`<1 min`) | `runnable · mock` | [Gate spec](https://github.com/sabarish-ss/llm-evals-order-cancel-agent) |
+| **[InfraBuild-GCP](https://github.com/sabarish-ss/InfraBuild-GCP)** | Coupled ML scripts → Terraform + training + Cloud Run API | `blueprint · dev` | [Arch SVG](https://github.com/sabarish-ss/InfraBuild-GCP/blob/dev/ml-repo-architecture-v2.svg) |
+| **[ontology](https://github.com/sabarish-ss/ontology)** | Raw SQL hallucinations → semantic layer + MCP guardrails | `6 notebooks` | [Benchmark](https://github.com/sabarish-ss/ontology) |
+| **[continuous-learning](https://github.com/sabarish-ss/continuous-learning)** | Forgotten notes → interactive AI engineering guides | `live · pages` | [Open hub](https://sabarish-ss.github.io/continuous-learning/) |
 
-Self-correcting Hybrid RAG on PostgreSQL and `pgvector`, so multiple clients share one retrieval contract instead of duplicating logic. Exposes a single MCP tool (`stdio` or Streamable HTTP) with an optional FastAPI SSE layer. Includes `docker-compose.yml`, `sql/`, and `evals/` for local setup; no hosted demo.
+**Where to start:** Agents & routing → `decision-system`, `llm-evals-order-cancel-agent` · RAG & MCP → `rag-guard-pg`, `ontology/mcp_server.py` · GCP & cost → `InfraBuild-GCP` (`dev`), `sovereign-ai`
 
-### [decision-system](https://github.com/sabarish-ss/decision-system) · [live demo](https://decision-systems-ss.vercel.app)
+```text
+Input -> decision-system (0.01-0.99 score, 0 out tokens)
+              |
+              +-> rag-guard-pg (MCP, pgvector hybrid)
+              +-> ontology     (semantic layer, SQL guardrails)
+              v
+         llm-evals-order-cancel-agent (CI gate -> PASS/BLOCK)
+```
+*Four independent repos covering the four joints where LLM apps fail.*
 
-Classification and routing without JSON generation. Using `gemini-decision-1`, it runs one forward pass over multimodal inputs and returns a probability from `0.01` to `0.99` with zero output tokens and no parsing. Includes `decision_kit/`, `notebooks/`, and the Next.js app behind the live demo (bring your own Google AI Studio key).
+---
 
-### [llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)
+## Three failure modes I got tired of debugging
 
-CI/CD release-gating and eval suite for a LangGraph/LangChain customer-support agent (`.github/`, `tests/`, `tutorial.md`). Run from the repo root in under a minute with no API key:
+### 1. Brittle JSON classification → [decision-system](https://github.com/sabarish-ss/decision-system) · [live demo](https://decision-systems-ss.vercel.app)
+
+Uses `gemini-decision-1` for a single forward pass over multimodal inputs, returning a probability between `0.01` and `0.99`. Zero output tokens, no JSON parsing. Includes `decision_kit/`, `notebooks/`, and the Next.js app behind the live demo.
+
+`Key model: BYOK (Google AI Studio) in the browser.`
+
+### 2. Silent retrieval drift across clients → [rag-guard-pg](https://github.com/sabarish-ss/rag-guard-pg)
+
+Self-correcting Hybrid RAG on PostgreSQL and `pgvector`, exposed through one MCP tool contract (`stdio` or Streamable HTTP) with an optional FastAPI SSE layer so clients stop duplicating retrieval logic. Ships with `docker-compose.yml`, `sql/`, `evals/`, and `tests/`.
+
+`Scope: local docker-compose setup; no hosted instance.`
+
+### 3. Prompt regressions reaching prod → [llm-evals-order-cancel-agent](https://github.com/sabarish-ss/llm-evals-order-cancel-agent)
+
+End-to-end eval and CI/CD release-gating suite for a LangGraph/LangChain customer-support agent (`.github/`, `src/`, `tests/`, `tutorial.md`).
 
 ```bash
 PYTHONPATH=src python -m order_cancel_agent.run_evals --mock
+# -> 10/10 PASS · GATE: PASS  (<1 min, no API key)
 ```
+*Windows PowerShell: `$env:PYTHONPATH="src"; python -m order_cancel_agent.run_evals --mock`*
 
-```powershell
-$env:PYTHONPATH="src"; python -m order_cancel_agent.run_evals --mock
-```
-
-Returns `10/10 PASS` and `GATE: PASS`. `--mock` catches harness and wiring regressions, not live LLM drift.
-
-### [InfraBuild-GCP](https://github.com/sabarish-ss/InfraBuild-GCP) (`dev` branch · blueprint)
-
-GCP ML blueprint separating infra, training, and serving (no live endpoint, no `main` branch). Terraform provisions `dev`/`qa`/`prod` environments (GCS buckets, BigQuery, Artifact Registry, IAM); the Python pipeline runs data → BigQuery → GCS → feature engineering → training → GCS model artifact; serving is a Dockerized FastAPI API for Cloud Run. Start with `GUIDE/` and `ml-repo-architecture-v2.svg`.
-
-### [ontology](https://github.com/sabarish-ss/ontology)
-
-Six visual notebooks (~20 min) testing whether an explicit semantic layer beats raw query access for LLM analytics. Covers a semantic compiler, ReAct SQL guardrails, an MCP answerability engine, a raw-vs-ontology benchmark, and leanness and scaling (`ontology_engine.py`, `mcp_server.py`).
-
-### [continuous-learning](https://github.com/sabarish-ss/continuous-learning) · [live site](https://sabarish-ss.github.io/continuous-learning/)
-
-Interactive AI engineering study guides, Markdown notes, and video transcripts, auto-deployed to GitHub Pages on push to `main`.
+`Mock boundary: --mock validates harness and tool wiring; live LLM drift requires API-backed runs.`
 
 ---
 
-## Background
+## Infrastructure, semantics & public craft
 
-**Applied AI Engineer / Data Scientist** (Dec 2025 to present)
-Evidence-linked document automation (BRDs/FS/TS), multi-tenant enterprise search (BM25 + dense vectors, reranking, Milvus, semantic caching up to 90% faster on repeat queries in internal tests), self-service AutoML, and GCP demand forecasting for a U.S. utility client.
+- **[InfraBuild-GCP](https://github.com/sabarish-ss/InfraBuild-GCP)** (`dev` branch): Separates infra, training, and serving on GCP. Terraform provisions `dev`/`qa`/`prod` environments (GCS buckets, BigQuery, Artifact Registry, IAM); the Python pipeline runs data → BigQuery → GCS → feature engineering → training → GCS model artifact; serving is a Dockerized FastAPI API for Cloud Run. Start with `GUIDE/`. `Status: reference blueprint on dev branch (no main branch, no live endpoint).`
+- **[ontology](https://github.com/sabarish-ss/ontology)**: Six visual notebooks (~20 min) benchmarking an explicit semantic layer against raw query access for LLM analytics. Covers a semantic compiler, ReAct SQL guardrails, an MCP answerability engine, raw-vs-ontology comparison, and leanness and scaling (`ontology_engine.py`, `mcp_server.py`).
+- **[continuous-learning](https://github.com/sabarish-ss/continuous-learning)** · [live site](https://sabarish-ss.github.io/continuous-learning/): Interactive AI engineering study guides, Markdown notes, and video transcripts, auto-deployed to GitHub Pages on push to `main`.
+- **[sovereign-ai](https://github.com/sabarish-ss/sovereign-ai)**: Runs `Qwen/Qwen2.5-3B-Instruct` locally against an API baseline, covering LoRA/QLoRA fine-tuning, quantization, vLLM serving, and volume crossover cost math.
 
-**Retail Analytics & AI, Landmark Group Data Labs** (Oct 2024 to Nov 2025)
-Vertex AI and BigQuery ML demand forecasting across 200+ retail SKUs (+15% accuracy over baseline), image-embedding catalog similarity across 180K+ product images (40% less manual review), RFM customer segmentation, and governed Text-to-SQL. Two Data Labs Spot Awards (Q3 and Q4 FY 2024-25).
+<details>
+<summary><b>View GCP ML architecture diagram (InfraBuild-GCP · dev blueprint)</b></summary>
 
-**Project Controls & Planning, Larsen & Toubro** (Jun 2022 to Dec 2023)
-Coordinated 3,000+ schedule activities on a ₹2,000 crore residential project using Monte Carlo analysis for schedule uncertainty, 4D BIM, and Power BI reporting (40% faster weekly executive reporting cycle).
+<br>
 
-### Education
+![InfraBuild-GCP ML Platform Architecture](https://raw.githubusercontent.com/sabarish-ss/InfraBuild-GCP/dev/ml-repo-architecture-v2.svg)
 
-- Scaler Specialized Program in Data Science & ML (2023 to 2024): Top 1% nationwide, 100% problem-solving score (Jul 2024)
-- PGP, Advanced Construction Management, NICMAR Hyderabad (2020 to 2022): CGPA 9.37
-- B.E., Civil Engineering, SSN College of Engineering Chennai (2016 to 2020): CGPA 7.74
+</details>
+
+---
+
+## Rules of thumb
+
+- **Return scores, not prose, when you only need a decision.** Read a probability directly instead of parsing JSON (`decision-system`).
+- **Make retrieval and semantics contracts, not prompt text.** One MCP tool or semantic layer beats duplicated glue code (`rag-guard-pg`, `ontology`).
+- **Run cheap deterministic gates before debating live judges.** Catch wiring bugs in under a minute, and do crossover math before defaulting to APIs or self-hosting (`llm-evals-order-cancel-agent`, `sovereign-ai`).
+
+---
+
+## Trajectory
+
+- **Dec 2025 to present · Applied AI Engineer / Data Scientist:** Evidence-linked document automation (BRDs/FS/TS), multi-tenant enterprise search (BM25 + dense vectors, reranking, Milvus, semantic cache up to 90% faster on repeat queries in internal tests), self-service AutoML, and GCP demand forecasting for a U.S. utility client.
+- **Oct 2024 to Nov 2025 · Retail Analytics & AI, Landmark Group Data Labs:** Vertex AI / BigQuery ML demand forecasting across 200+ retail SKUs (+15% accuracy over baseline), image-embedding catalog similarity across 180K+ product images (40% less manual review), RFM segmentation, and governed Text-to-SQL. *2× Data Labs Spot Awards (Q3 & Q4 FY 2024-25).*
+- **Jun 2022 to Dec 2023 · Project Controls & Planning, Larsen & Toubro:** Coordinated 3,000+ schedule activities on a ₹2,000 crore residential project using Monte Carlo uncertainty modeling, 4D BIM, and Power BI reporting (40% faster weekly executive reporting cycle).
+
+*Credentials: Scaler Specialized Program in DS & ML (Top 1% nationwide, 100% problem-solving score, Jul 2024) · PGP, Advanced Construction Management, NICMAR Hyderabad (2022) · B.E., Civil Engineering, SSN College of Engineering Chennai (2020).*
 
 ---
 
 <details>
-<summary><b>Smaller labs, guides & older notebooks (2024-2025)</b></summary>
+<summary><b>Course labs, guides & older notebooks (2024-2025)</b></summary>
 
 **Labs & guides**
-- [sovereign-ai](https://github.com/sabarish-ss/sovereign-ai): Local `Qwen/Qwen2.5-3B-Instruct` vs API baseline, LoRA/QLoRA fine-tuning, quantization, vLLM serving, and volume crossover cost math.
 - [multi-agent-system](https://github.com/sabarish-ss/multi-agent-system): Course-derived Google ADK and MCP study lab (19 demos, 7 notes on tools, callbacks, sessions/memory, structured output, and state).
 - [custom-container-vertexai-training-guide](https://github.com/sabarish-ss/custom-container-vertexai-training-guide): HTML reference guide with images for custom-container Vertex AI training.
 
@@ -89,4 +120,4 @@ Coordinated 3,000+ schedule activities on a ₹2,000 crore residential project u
 
 ---
 
-Questions on retrieval, evals, probability scoring, or any repo above: [sabarish.analytics@gmail.com](mailto:sabarish.analytics@gmail.com) or [LinkedIn](https://www.linkedin.com/in/sabarish-ss/).
+**Building something where confident guesses are expensive?** Happy to compare notes on hybrid retrieval, release-gating evals, or probability routing: [sabarish.analytics@gmail.com](mailto:sabarish.analytics@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sabarish-ss/) · [Portfolio](https://sabarish-ss.github.io)
