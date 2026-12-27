@@ -5,7 +5,7 @@
 </picture>
 
 <p>
-  <a href="https://sabarish-ss.github.io">Portfolio</a> &nbsp;&middot;&nbsp;
+  <a href="https://sabarish-ss.vercel.app">Portfolio</a> &nbsp;&middot;&nbsp;
   <a href="https://decision-systems-ss.vercel.app">Live Workbench</a> &nbsp;&middot;&nbsp;
   <a href="https://sabarish-ss.github.io/continuous-learning/">Study Hub</a> &nbsp;&middot;&nbsp;
   <a href="https://www.linkedin.com/in/sabarish-ss/">LinkedIn</a> &nbsp;&middot;&nbsp;
